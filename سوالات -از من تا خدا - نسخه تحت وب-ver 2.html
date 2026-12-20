@@ -1,0 +1,3312 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="terracotta">
+  <title>بانک جامع سؤالات و پاسخ‌نامه تشریحی «از من تا خدا» — درس ۵ و ۶ (پایه هشتم)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta palette) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-card: #fcf8f3;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --secondary-border: #c4b29e;
+      --tertiary-border: #b5d6c9;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f4ead8;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Semantic & focus */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', sans-serif;
+      --font-arabic: 'Noto Naskh Arabic', serif;
+
+      /* Type scale (Dashboard / Explorer form, adapted for Persian legibility) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded-sm: 0.25rem;
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-xl: 1rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header & Editorial Masthead */
+    .hero-header {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      max-width: 65ch;
+    }
+
+    /* Metadata Grid */
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    .meta-item {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+    }
+
+    .meta-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .meta-value {
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    /* Brass Diamond Divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-xs);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* KPI Arch Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .arch-value {
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .arch-card.is-featured .arch-value {
+      color: var(--on-primary-container);
+    }
+
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Interactive Controls Panel */
+    .controls-panel {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .controls-top-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    .filter-rows {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .filter-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-pill:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .pill-count {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 1.5rem;
+      text-align: center;
+    }
+
+    .filter-pill[aria-pressed="true"] .pill-count {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+
+    /* Action Toolbar */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border: 1px solid var(--secondary-border);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    .btn-danger-outline {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      color: var(--error);
+      border: 1px solid var(--error);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-danger-outline[data-armed="true"] {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .print-option {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .print-option input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Status summary bar */
+    .results-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Lesson Sections */
+    .lessons-container {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .lesson-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .lesson-header {
+      background: var(--surface-container-low);
+      border-right: 5px solid var(--primary);
+      border-top: var(--warm-hairline);
+      border-left: var(--warm-hairline);
+      border-bottom: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .lesson-header.is-lesson-6 {
+      border-right-color: var(--tertiary);
+    }
+
+    .lesson-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .lesson-subtitle {
+      margin: var(--space-2xs) 0 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .category-group {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .category-heading {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .category-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .category-dot.is-short { background: var(--secondary); }
+    .category-dot.is-long { background: var(--tertiary); }
+
+    /* Question Accordion Cards */
+    .questions-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .q-card {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .q-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .q-card.is-mastered {
+      border-color: var(--tertiary-border);
+      background: var(--surface-container-low);
+    }
+
+    .q-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .q-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: var(--label-size);
+    }
+
+    .q-card.is-lesson-6 .q-num {
+      background: var(--tertiary);
+    }
+
+    .tag-type {
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .tag-topic {
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .mastery-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mastery-btn:hover {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .mastery-btn[aria-pressed="true"] {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    .q-prompt {
+      margin: 0;
+      font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.8;
+    }
+
+    .blank-line {
+      display: inline-block;
+      min-width: 5.5rem;
+      border-bottom: 2px dashed var(--primary);
+      text-align: center;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0 var(--space-xs);
+      margin-inline: var(--space-2xs);
+    }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .accordion-trigger {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary-border);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-trigger:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .accordion-trigger .chevron-icon {
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+
+    .accordion-trigger[aria-expanded="true"] .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Answer Drawer */
+    .q-answer {
+      background: var(--surface-container-low);
+      border-right: 4px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .q-answer[hidden] {
+      display: none;
+    }
+
+    .answer-key-pill {
+      display: inline-block;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: var(--body-size);
+      justify-self: start;
+    }
+
+    .answer-detail {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.8;
+    }
+
+    .answer-verse {
+      margin: 0;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-arabic);
+      font-size: 1.125rem;
+      line-height: 1.9;
+      color: var(--on-surface);
+    }
+
+    .answer-ref {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    .inline-notice {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 700;
+      min-height: 1.25rem;
+    }
+
+    /* Responsive Mobile-First Adjustments */
+    @media (max-width: 760px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .controls-top-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-header,
+      .controls-panel,
+      .q-card {
+        padding: var(--space-md);
+      }
+      .lesson-header {
+        padding: var(--space-md);
+      }
+      .action-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .action-group {
+        width: 100%;
+      }
+      .btn-primary,
+      .btn-secondary,
+      .btn-danger-outline {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print / PDF Stylesheet */
+    @media print {
+      html, body {
+        background: var(--on-primary);
+        color: var(--on-surface);
+        font-size: 10.5pt;
+        line-height: 1.55;
+      }
+      .page-grid {
+        max-width: 100%;
+        padding: 0;
+        gap: var(--space-md);
+      }
+      .controls-panel,
+      .results-status,
+      .mastery-btn,
+      .q-actions,
+      .ornament-rule,
+      .kpi-grid {
+        display: none !important;
+      }
+      .hero-header {
+        box-shadow: none;
+        background: var(--on-primary);
+        border: 1px solid var(--outline);
+        padding: var(--space-md);
+      }
+      .lesson-header {
+        background: var(--on-primary);
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .category-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .q-card {
+        box-shadow: none;
+        background: var(--on-primary);
+        border: 1px solid var(--outline-variant);
+        break-inside: avoid;
+        page-break-inside: avoid;
+        padding: var(--space-sm) var(--space-md);
+        gap: var(--space-sm);
+      }
+      body.print-with-answers .q-answer {
+        display: grid !important;
+        background: var(--surface-container-low);
+      }
+      body.print-without-answers .q-answer {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="print-with-answers">
+  <div class="page-grid">
+    <!-- Editorial Masthead & Attribution Header -->
+    <header class="hero-header">
+      <div class="hero-kicker-row">
+        <span class="badge-emerald">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+          بانک جامع سؤالات و پاسخ‌نامه تشریحی
+        </span>
+        <span class="badge-brass">کتاب «از من تا خدا» • پایه هشتم</span>
+      </div>
+
+      <h1 class="title">گنجینهٔ خودآزمایی <em>درس‌های ۵ و ۶</em></h1>
+      <p class="hero-subtitle">
+        مجموعهٔ کامل و دسته‌بندی‌شدهٔ سؤالات جای خالی، کوتاه‌پاسخ و بلندپاسخ به همراه پاسخ‌نامهٔ دقیق و تشریحی بر اساس متن کتاب درسی، آیات، احکام و حکایت‌ها.
+      </p>
+
+      <div class="meta-strip">
+        <div class="meta-item">
+          <span class="meta-label">منبع سؤالات</span>
+          <span class="meta-value">کتاب از من تا خدا — پایه هشتم (درس ۵ و ۶)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">نام استاد گرامی</span>
+          <span class="meta-value">جناب آقای عظیمی</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">پدیدآورنده و طراح سؤالات</span>
+          <span class="meta-value">ایلیا صادقی — کلاس ۸/۲</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI Summary Arch Cards -->
+    <section class="kpi-grid" aria-label="آمار کلی بانک سؤالات">
+      <article class="arch-card is-featured">
+        <span class="arch-label">مجموع کل سؤالات</span>
+        <span class="arch-value" id="kpi-total">۴۴</span>
+        <span class="arch-caption">در ۳ سطح طراحی</span>
+      </article>
+      <article class="arch-card">
+        <span class="arch-label">درس پنجم</span>
+        <span class="arch-value" id="kpi-l5">۲۲</span>
+        <span class="arch-caption">در مسیر هدایت و اعتماد به خدا</span>
+      </article>
+      <article class="arch-card">
+        <span class="arch-label">درس ششم</span>
+        <span class="arch-value" id="kpi-l6">۲۲</span>
+        <span class="arch-caption">نگهبان همیشه بیدار</span>
+      </article>
+      <article class="arch-card">
+        <span class="arch-label">پیشرفت خودآزمایی</span>
+        <span class="arch-value" id="kpi-mastered">۰ از ۴۴</span>
+        <span class="arch-caption" id="kpi-mastered-pct">۰٪ تسلط</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="mastery-progress-bar"></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true">◆ انتخاب بخش و خودآزمایی ◆</div>
+
+    <!-- Interactive Explorer & Filter Panel -->
+    <section class="controls-panel" aria-label="فیلتر و ابزارهای خودآزمایی">
+      <div class="controls-top-row">
+        <div class="field-group">
+          <label class="field-label" for="search-input">جست‌وجو در متن سؤالات، کلیدواژه‌ها و پاسخ‌ها</label>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="مثلاً: تملیخا، تینا ماری، قرائت، طبس، آیةالکرسی..."
+            oninput="handleSearch(this.value)"
+          >
+        </div>
+        <div class="inline-notice" id="status-notice" aria-live="polite"></div>
+      </div>
+
+      <div class="filter-rows">
+        <div class="filter-block">
+          <span class="field-label">فیلتر بر اساس درس</span>
+          <div class="pill-row" role="group" aria-label="انتخاب درس">
+            <button type="button" class="filter-pill" id="lesson-btn-all" aria-pressed="true" onclick="setLessonFilter('all')">
+              همهٔ دروس <span class="pill-count">۴۴</span>
+            </button>
+            <button type="button" class="filter-pill" id="lesson-btn-5" aria-pressed="false" onclick="setLessonFilter('5')">
+              درس ۵: در مسیر هدایت <span class="pill-count">۲۲</span>
+            </button>
+            <button type="button" class="filter-pill" id="lesson-btn-6" aria-pressed="false" onclick="setLessonFilter('6')">
+              درس ۶: نگهبان همیشه بیدار <span class="pill-count">۲۲</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <span class="field-label">فیلتر بر اساس نوع سؤال</span>
+          <div class="pill-row" role="group" aria-label="انتخاب نوع سؤال">
+            <button type="button" class="filter-pill" id="type-btn-all" aria-pressed="true" onclick="setTypeFilter('all')">
+              همهٔ انواع <span class="pill-count">۴۴</span>
+            </button>
+            <button type="button" class="filter-pill" id="type-btn-blank" aria-pressed="false" onclick="setTypeFilter('blank')">
+              ۱. جای خالی <span class="pill-count">۱۴</span>
+            </button>
+            <button type="button" class="filter-pill" id="type-btn-short" aria-pressed="false" onclick="setTypeFilter('short')">
+              ۲. کوتاه پاسخ <span class="pill-count">۱۴</span>
+            </button>
+            <button type="button" class="filter-pill" id="type-btn-long" aria-pressed="false" onclick="setTypeFilter('long')">
+              ۳. بلند پاسخ / تشریحی <span class="pill-count">۱۶</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <span class="field-label">فیلتر بر اساس وضعیت مطالعه</span>
+          <div class="pill-row" role="group" aria-label="انتخاب وضعیت مطالعه">
+            <button type="button" class="filter-pill" id="status-btn-all" aria-pressed="true" onclick="setStatusFilter('all')">
+              همهٔ موارد
+            </button>
+            <button type="button" class="filter-pill" id="status-btn-unmastered" aria-pressed="false" onclick="setStatusFilter('unmastered')">
+              نیازمند مرور
+            </button>
+            <button type="button" class="filter-pill" id="status-btn-mastered" aria-pressed="false" onclick="setStatusFilter('mastered')">
+              مسلط شده
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <div class="action-group">
+          <button type="button" class="btn-secondary" id="toggle-all-btn" onclick="toggleAllAnswers()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span id="toggle-all-label">نمایش همهٔ پاسخ‌ها</span>
+          </button>
+          <button type="button" class="btn-danger-outline" id="reset-progress-btn" onclick="resetMastery(this)">
+            بازنشانی پیشرفت
+          </button>
+        </div>
+
+        <div class="action-group">
+          <label class="print-option" for="print-answers-check">
+            <input type="checkbox" id="print-answers-check" checked onchange="togglePrintAnswers(this.checked)">
+            درج پاسخ‌نامه در چاپ / PDF
+          </label>
+          <button type="button" class="btn-primary" onclick="printQuestionBank()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect width="12" height="8" x="6" y="14"/>
+            </svg>
+            چاپ و خروجی PDF
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="results-status" id="results-summary">در حال نمایش ۴۴ سؤال از ۴۴ سؤال</div>
+    <noscript><p class="inline-notice">نمایش سؤالات فعال است؛ برای استفاده از جست‌وجو و فیلترها، JavaScript مرورگر را فعال کنید.</p></noscript>
+
+    <!-- Main Question Bank Container -->
+    <main class="lessons-container" id="questions-container" aria-live="polite">
+
+          <section class="lesson-block" aria-labelledby="lesson-heading-5">
+            <div class="lesson-header ">
+              <div><h2 class="lesson-title" id="lesson-heading-5">درس پنجم: در مسیر هدایت و اعتماد به خدا</h2>
+                <p class="lesson-subtitle">داستان اصحاب کهف (بخش ۱)، توکل و تدبیر زندگی، قصهٔ تینا ماری (نجمه) و احکام قرائت صحیح نماز</p></div>
+              <span class="badge-emerald">۲۲ سؤال فعال</span>
+            </div>
+            
+            <div class="category-group">
+              <h3 class="category-heading"><span class="category-dot " aria-hidden="true"></span>
+                <span>بخش اول: سؤالات جای خالی (۷ سؤال)</span>
+              </h3>
+              <div class="questions-list">
+        <article class="q-card " id="card-l5-q1">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱</span>
+              <span class="tag-type">جای خالی</span>
+              <span class="tag-topic">داستان اصحاب کهف</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q1')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">حاکم ستمگر داستان اصحاب کهف <span class="blank-line">........</span> نام داشت و جوان مؤمنی که هم‌صحبت بشیر بود و تصمیم خروج از شهر را با دوستانش پیش برد، <span class="blank-line">........</span> بود.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q1" onclick="toggleAnswer('l5-q1')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q1" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: دقیانوس — تملیخا</span>
+            <p class="answer-detail">تملیخا و دوستانش در دربار حاکمی ستمگر به نام دقیانوس زندگی می‌کردند و پس از آنکه عقیدهٔ توحیدی خود را علنی کردند، برای حفظ جانشان مخفیانه از شهر خارج شدند.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، متن ابتدای درس</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q2">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۲</span>
+              <span class="tag-type">جای خالی</span>
+              <span class="tag-topic">تدبیر و حفظ جان</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q2')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">همیشه راهِ درست در برابر ستمگران مبارزهٔ مستقیم نیست؛ گاهی وظیفهٔ انسان <span class="blank-line">........</span> و <span class="blank-line">........</span> است.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q2" onclick="toggleAnswer('l5-q2')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q2" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: سکوت — حفظ جان</span>
+            <p class="answer-detail">بشیر به راوی یادآوری می‌کند که چون تملیخا و دوستانش در صورت مبارزه کشته می‌شدند، به پیشنهاد یکی از دوستانشان تصمیم گرفتند برای حفظ جان خود به غاری پناه ببرند.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، سورهٔ کهف، آیهٔ ۱۶</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q3">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۳</span>
+              <span class="tag-type">جای خالی</span>
+              <span class="tag-topic">هدایت حقیقت‌جویان</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q3')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">بر اساس آیهٔ ۶۹ سورهٔ عنکبوت، خداوند کسانی را که در راه او تلاش و کوشش کنند، قطعاً به <span class="blank-line">........</span> هدایت خواهد کرد و خداوند با <span class="blank-line">........</span> است.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q3" onclick="toggleAnswer('l5-q3')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q3" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: راه‌های خود — نیکوکاران</span>
+            <p class="answer-detail">وقتی چوپانِ حقیقت‌جو مدت‌ها برای شناخت خالق آسمان و زمین تلاش کرده بود، خداوند اصحاب کهف را سر راه او قرار داد تا دستش را بگیرد و راه درست را نشانش دهد.</p>
+            <blockquote class="answer-verse">وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا وَإِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ</blockquote>
+            <span class="answer-ref">مستند: سورهٔ عنکبوت، آیهٔ ۶۹</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q4">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۴</span>
+              <span class="tag-type">جای خالی</span>
+              <span class="tag-topic">تدبیر الهی در غار</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">جهت دهانهٔ غار اصحاب کهف به گونه‌ای بود که هنگام طلوع خورشید، نور به سمت <span class="blank-line">........</span> غار متمایل می‌شد و هنگام غروب به سمت <span class="blank-line">........</span> متمایل می‌گشت.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q4" onclick="toggleAnswer('l5-q4')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q4" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: راست — چپ</span>
+            <p class="answer-detail">این چرخش دقیق نور خورشید نشانهٔ تدبیر حکیمانهٔ خداوند بود تا در مدت طولانی اقامت در غار، بدن آنها نور کافی برای سلامتی دریافت کند و آزار نبیند.</p>
+            <blockquote class="answer-verse">وَتَرَى الشَّمْسَ إِذَا طَلَعَتْ تَزَاوَرُ عَنْ كَهْفِهِمْ ذَاتَ الْيَمِينِ وَإِذَا غَرَبَتْ تَقْرِضُهُمْ ذَاتَ الشِّمَالِ</blockquote>
+            <span class="answer-ref">مستند: سورهٔ کهف، آیهٔ ۱۷</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q5">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۵</span>
+              <span class="tag-type">جای خالی</span>
+              <span class="tag-topic">تلنگر</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q5')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">قرآن کریم در آیهٔ ۴ سورهٔ حدید دربارهٔ حضور همیشگی پروردگار می‌فرماید: او <span class="blank-line">........</span> هر جا که باشید و خدا به آنچه انجام می‌دهید، <span class="blank-line">........</span>.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q5" onclick="toggleAnswer('l5-q5')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q5" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: با شماست — بیناست</span>
+            <p class="answer-detail">بر همین اساس، تنهایی یک انتخاب است؛ اگرچه ممکن است دیگران ما را تنها بگذارند، اما خداوند همیشه همراه و ناظر اعمال ماست.</p>
+            <blockquote class="answer-verse">هُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ وَاللَّهُ بِمَا تَعْمَلُونَ بَصِيرٌ</blockquote>
+            <span class="answer-ref">مستند: سورهٔ حدید، آیهٔ ۴</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q6">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۶</span>
+              <span class="tag-type">جای خالی</span>
+              <span class="tag-topic">قصهٔ تینا ماری</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q6')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">خانم تینا ماری که در ایالت <span class="blank-line">........</span> آمریکا زندگی می‌کرد و پدرش <span class="blank-line">........</span> بود، پس از مطالعهٔ سورهٔ توحید مسلمان شد و نام نجمه را برگزید.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q6" onclick="toggleAnswer('l5-q6')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q6" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: تگزاس — کشیش</span>
+            <p class="answer-detail">تینا ماری در خانوادهٔ کشیش کلیسای تگزاس بزرگ شد، اما به واسطهٔ یک دانشجوی ایرانی با قرآن آشنا گردید و امروز خادم حرم احمد بن موسی شاهچراغ (ع) است.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، قصهٔ «سورهٔ توحید و یک تحول بزرگ»</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q7">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۷</span>
+              <span class="tag-type">جای خالی</span>
+              <span class="tag-topic">احکام و معارف نماز</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q7')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">صفت <span class="blank-line">«........»</span> بیانگر مهربانی عمومی خدا شامل مؤمن و کافر است، اما صفت <span class="blank-line">«........»</span> به معنای مهربانی ویژهٔ خدا فقط برای مؤمنان است.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q7" onclick="toggleAnswer('l5-q7')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q7" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: رحمان — رحیم</span>
+            <p class="answer-detail">نعمت‌های دنیایی و فرصت رشد مانند باران، نشانهٔ رحمانیت خداست که به همه می‌رسد؛ اما پاداش‌های ویژه، ده برابر شدن ثواب و مهلت توبه و بخشش مخصوص رحیمیت خدا برای مؤمنان است.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، بخش احکام «خدایی که بزرگ و مهربان است»</span>
+          </div>
+        </article></div>
+            </div>
+            <div class="category-group">
+              <h3 class="category-heading"><span class="category-dot is-short" aria-hidden="true"></span>
+                <span>بخش دوم: سؤالات کوتاه پاسخ (۷ سؤال)</span>
+              </h3>
+              <div class="questions-list">
+        <article class="q-card " id="card-l5-q8">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۸</span>
+              <span class="tag-type">کوتاه پاسخ</span>
+              <span class="tag-topic">چوپان حقیقت‌جو</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q8')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">چرا تملیخا با وجود نگرانی از لو رفتن، تمام ماجرای فرار از دست دقیانوس را برای چوپان تعریف کرد؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q8" onclick="toggleAnswer('l5-q8')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q8" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: چون در چهرهٔ چوپان پاکی و صداقت دید.</span>
+            <p class="answer-detail">چوپان از ظاهر آنها تشخیص داد که درباری هستند؛ تملیخا نیز که پاکی و صداقت را در چهرهٔ چوپان مشاهده کرد، ماجرا را گفت و چوپان با شنیدن سخن او گریه کرد و با آنها همراه شد.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، مسیر حرکت به سوی غار</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q9">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۹</span>
+              <span class="tag-type">کوتاه پاسخ</span>
+              <span class="tag-topic">نشانه‌های لطف خدا</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q9')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">دو نمونه از الطاف خداوند را که هنگام پناه بردن اصحاب کهف به غار در اختیارشان قرار گرفت، نام ببرید.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q9" onclick="toggleAnswer('l5-q9')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q9" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: چوپان آشنا به منطقه و سگ باوفای نگهبان؛ غاری با چشمهٔ زلال، درختان پربار و نورگیری مناسب.</span>
+            <p class="answer-detail">۱) همراهی چوپانِ آشنا به منطقه و سگ گلهٔ نگهبان و باوفایی که از پی آنها آمد؛ ۲) رسیدن به غاری که دارای چشمهٔ زلال، درختان پربار و جهت مناسب برای دریافت نور خورشید بود.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، متن کتاب درسی</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q10">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۰</span>
+              <span class="tag-type">کوتاه پاسخ</span>
+              <span class="tag-topic">توکل و تنبلی</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q10')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">فرق میان «فرد تنبل» با «کسی که به خدا توکل می‌کند و تدبیر زندگی‌اش را به او می‌سپارد» چیست؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q10" onclick="toggleAnswer('l5-q10')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q10" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: فرد تنبل فکر و تصمیمی نمی‌گیرد، اما فرد متوکل فکر و تصمیم‌گیری می‌کند در چارچوب دستورهای خدا.</span>
+            <p class="answer-detail">تنبلی یعنی انسان هیچ فکری نکند و تصمیمی نگیرد؛ در حالی که توکل و سپردن تدبیر زندگی به خدا یعنی برای زندگی خود فکر کنیم و تصمیم بگیریم، اما تصمیم‌هایمان از دایرهٔ دستورهای دین خدا خارج نباشد.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، ایستگاه تفکر</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q11">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۱</span>
+              <span class="tag-type">کوتاه پاسخ</span>
+              <span class="tag-topic">سؤالات تینا ماری</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q11')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">دو پرسش اساسی که ذهن ماری (نجمه) را دربارهٔ آموزه‌های مسیحیت درگیر کرده بود، چه بود؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q11" onclick="toggleAnswer('l5-q11')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q11" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: ۱) چگونه خدا پس از آفرینش خسته می‌شود و استراحت می‌کند؟ ۲) چگونه حضرت عیسی هم خداست و هم پسر و پیامبر خدا؟</span>
+            <p class="answer-detail">نخست آنکه به او گفته بودند خدا پس از آفرینش جهان استراحت کرد و او می‌پرسید خدایی که خسته شود چه خدایی است؟ دوم آنکه می‌گفتند عیسی هم خداست، هم پیامبر خدا و هم پسر خدا که از نظر عقلی با هم سازگار نبود.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، قصهٔ تینا ماری</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q12">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۲</span>
+              <span class="tag-type">کوتاه پاسخ</span>
+              <span class="tag-topic">معجزهٔ امام رضا (ع)</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q12')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">تینا ماری پس از شنیدن خبر بیماری سرطان پدرش چه اقدامی انجام داد و نتیجه چه شد؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q12" onclick="toggleAnswer('l5-q12')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q12" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: به زیارت حرم امام رضا (ع) رفت و از راه دور هم سلامتی پدر را خواست؛ پدرش کاملاً شفا یافت و با او آشتی کرد.</span>
+            <p class="answer-detail">او با دلی شکسته به مشهد و حرم امام رضا (ع) رفت و سپس در تگزاس از راه دور دلش را راهی حرم کرد و سلامتی پدر را طلب نمود. در آزمایش جدید، پزشکان با تعجب دیدند اثری از سرطان نیست و پدرش پس از شفا با او آشتی کرد.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، پایان قصهٔ تینا ماری</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q13">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۳</span>
+              <span class="tag-type">کوتاه پاسخ</span>
+              <span class="tag-topic">حکم شرعی قرائت</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q13')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">اگر فردی مدتی کلمهٔ «یُولَد» در سورهٔ توحید را به اشتباه «یُولِد» می‌خوانده، اما فکر می‌کرده درست است، تکلیف نمازهای گذشته‌اش چیست؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q13" onclick="toggleAnswer('l5-q13')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q13" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: نمازهای گذشته‌اش صحیح است و نیاز به قضا کردن ندارد.</span>
+            <p class="answer-detail">به شرط آنکه در یادگیری نماز کوتاهی نکرده باشد و حقیقتاً تصور می‌کرده همان تلفظ صحیح است، تمام نمازهای گذشتهٔ او صحیح است و نیازی به قضا کردن ندارد.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، بخش سؤال و جواب احکام</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q14">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۴</span>
+              <span class="tag-type">کوتاه پاسخ</span>
+              <span class="tag-topic">سؤالات پایان درس</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q14')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">آیا عبارت «دین همان تدبیر خدا برای زندگی انسان‌هاست» درست است یا نادرست؟ چرا؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q14" onclick="toggleAnswer('l5-q14')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q14" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: درست است؛ زیرا خداوند بر اساس علم کامل خود، برنامهٔ سعادت انسان را در دین قرار داده است.</span>
+            <p class="answer-detail">درست است. خداوند نیازهای جسمی و روحی و مصلحت‌های واقعی انسان را می‌شناسد و دستورهای دینی را به عنوان برنامه و تدبیر دقیق برای رشد و خوشبختی انسان‌ها فرستاده است.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، سؤالات پایان درس، سؤال ۱</span>
+          </div>
+        </article></div>
+            </div>
+            <div class="category-group">
+              <h3 class="category-heading"><span class="category-dot is-long" aria-hidden="true"></span>
+                <span>بخش سوم: سؤالات بلند پاسخ / تشریحی (۸ سؤال)</span>
+              </h3>
+              <div class="questions-list">
+        <article class="q-card " id="card-l5-q15">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۵</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">چرایی نیاز به برنامهٔ الهی</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q15')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">چرا انسان نمی‌تواند تنها با تکیه بر عقل و اندیشهٔ خود و بدون برنامهٔ خدا، تدبیر زندگی‌اش را به درستی به دست بگیرد؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q15" onclick="toggleAnswer('l5-q15')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q15" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: زیرا علم انسان محدود است و همیشه نیازها و مصلحت‌های واقعی خود را نمی‌شناسد.</span>
+            <p class="answer-detail">بر اساس پاسخ بشیر در درس پنجم، انسان نه نیازهای جسمی و روحی خود را به صورت کامل می‌شناسد و نه همیشه می‌داند چه چیزی به صلاح واقعی اوست. بارها پیش می‌آید که انسان گمان می‌کند چیزی به نفع اوست، اما بعداً متوجه می‌شود به ضررش بوده است؛ بنابراین عاقلانه‌ترین راه آن است که تصمیم‌های خود را در دایرهٔ دستورهای خدایی قرار دهیم که به همه چیز آگاه است.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، گفت‌وگوی راوی و بشیر + سؤال ۳ پایان درس</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q16">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۶</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">عمل به ارزش‌ها در مدرسه</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q16')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">راوی پس از بازگشت به زمان حال، در مدرسه با چه دو موقعیت امتحانی روبه‌رو شد و چگونه با الهام از تملیخا راه درست را انتخاب کرد؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q16" onclick="toggleAnswer('l5-q16')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q16" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: جلوگیری از مسخره کردن معلم در کلاس و خودداری از تماشای صحنه‌های نامناسب در زنگ تفریح.</span>
+            <p class="answer-detail">در موقعیت اول، بچه‌های کلاس یکی از معلم‌ها را مسخره می‌کردند؛ راوی دانست که همراهی به معنای شریک شدن در گناه و سکوت به معنای تأیید کار زشت است. پس ایستاد، یادآوری کرد که آیا درست است معلم زحمت‌کش را مسخره کنیم، و با آرامش از جمع جدا شد. در موقعیت دوم در زنگ تفریح، عده‌ای دور گوشی موبایلی حلقه زده بودند تا صحنه‌های نامناسب ببینند؛ راوی این بار با اطمینان بیشتر تذکر داد که این کار هم خلاف قانون مدرسه و هم خلاف رضایت خداست و باعث شد چند نفر به فکر فرو روند و از آن جمع جدا شوند.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، بازگشت راوی به مدرسه</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q17">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۷</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">پاسخ سورهٔ توحید به شبهات</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q17')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">توضیح دهید که هر یک از آیات سورهٔ توحید، چگونه پاسخ پرسش‌های تینا ماری (نجمه) دربارهٔ خداوند و حضرت عیسی را داد؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q17" onclick="toggleAnswer('l5-q17')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q17" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: «أحد» یکتایی خدا، «صمد» بی‌نیازی و خسته‌نشدن خدا، «لم یلد ولم یولد» نداشتن فرزند و «کفواً أحد» بی‌همتایی خدا را ثابت کرد.</span>
+            <p class="answer-detail">تینا ماری با خواندن چهار آیهٔ سورهٔ توحید پاسخ ابهاماتش را یافت: ۱) «قُل هُوَ اللّهُ أَحَدٌ» (خدا یکی است): پس جز او خدایی نیست و حضرت عیسی خدا نیست؛ ۲) «اللّهُ الصَّمَدُ» (خدا به کسی وابسته نیست و همه به او وابسته‌اند): پس خدای واقعی خسته نمی‌شود و نیاز به استراحت ندارد؛ ۳) «لَم یَلِد وَلَم یولَد» (خدا نه زاده شده و نه می‌زاید): پس عیسی پسر خدا نیست؛ ۴) «وَلَم یَكُن لَهُ كُفُوًا أَحَدٌ» (برای خدا هیچ همتایی نیست): پس آموزه‌های نادرست دربارهٔ همتا قرار دادن برای خدا باطل است.</p>
+            <blockquote class="answer-verse">قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ</blockquote>
+            <span class="answer-ref">مستند: درس پنجم، قصهٔ تینا ماری</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q18">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۸</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">مقایسهٔ تینا ماری و اصحاب کهف</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q18')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">بین زندگی خانم تینا ماری (نجمه) و داستان اصحاب کهف چه شباهت‌هایی وجود دارد؟ (سه مورد را بنویسید.)</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q18" onclick="toggleAnswer('l5-q18')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q18" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: ۱) حقیقت‌جویی و پذیرش توحید؛ ۲) ترک خانواده و رفاه برای حفظ ایمان؛ ۳) استقامت در برابر فشار جامعه و بهره‌مندی از آرامش الهی.</span>
+            <p class="answer-detail">۱) هر دو در محیطی با عقاید نادرست و فشار اجتماعی قرار داشتند، اما به دنبال حقیقت رفتند و به خدای یکتا ایمان آوردند؛ ۲) هر دو برای حفظ دین و عقیدهٔ خود از خانواده، جایگاه و تعلقات زندگی گذشتند (اصحاب کهف از دربار و شهر هجرت کردند و تینا ماری با طرد شدن از سوی پدرش مواجه شد و به ایران هجرت کرد)؛ ۳) هر دو بر تصمیم خود استوار ماندند و در نهایت مشمول لطف، هدایت و آرامش خداوند قرار گرفتند.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، بخش برداشت</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q19">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۹</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">شرایط قرائت صحیح نماز</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q19')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">منظور از «قرائت صحیح در نماز» چیست و رعایت آن مستلزم دقت در چه دو موردی است؟ با ذکر مثال توضیح دهید.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q19" onclick="toggleAnswer('l5-q19')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q19" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: خواندن صحیح حمد و سوره و تسبیحات اربعه با رعایت حرکات صحیح کلمات و تلفظ درست حروف عربی.</span>
+            <p class="answer-detail">قرائت یعنی خواندن حمد و سوره در رکعت اول و دوم و خواندن تسبیحات اربعه در رکعت‌های سوم و چهارم. کسی که توانایی دارد باید اینها را صحیح بیاموزد و دو نکته را رعایت کند: نخست، حرکات کلمات را درست ادا کند (مثلاً «لَم یُولَد» را «لَم یُولِد» نگوید)؛ دوم، حروف عربی را تا حد امکان با تلفظ عربی بخواند؛ زیرا در عربی تغییر مخرج حرف معنا را عوض می‌کند، مانند کلمهٔ «صَمَد» (مقام بلند و بی‌نیاز) که اگر با «س» تلفظ شود «سَمَد» می‌شود و به معنای انسان متکبر یا غافل است.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، بخش احکام</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q20">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۲۰</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">رحمان و رحیم</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q20')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">اگر وحید بخواهد دو نکتهٔ مهم دربارهٔ عبارت «بسم اللّه الرّحمن الرّحیم» و تفاوت «رحمان» و «رحیم» به خواهر کوچکش آموزش دهد، چه نکاتی را باید بگوید؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q20" onclick="toggleAnswer('l5-q20')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q20" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: رحمان مهربانی همگانی خدا برای همهٔ بندگان است و رحیم مهربانی ویژهٔ خدا برای مؤمنان در دنیا و آخرت است.</span>
+            <p class="answer-detail">۱) «رحمان» به معنای مهربانی عمومی خداوند است که به همهٔ انسان‌ها (چه مؤمن و چه کافر) می‌رسد؛ مانند بارانی که روی بام همهٔ خانه‌ها می‌بارد و نعمت‌های زندگی و فرصت رشد برای همه است. ۲) «رحیم» مهربانی ویژهٔ خدا فقط برای مؤمنان است؛ به طوری که اگر مؤمنی نیت کار خیر کند و نتواند انجامش دهد پاداشش نوشته می‌شود، کار نیکش ۱۰ برابر پاداش دارد و اگر اشتباهی کند، خدا سریع عذابش نمی‌کند بلکه مهلت توبه می‌دهد و با توبه گناهش را پاک می‌سازد.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، بخش احکام + سؤال ۶ پایان درس</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q21">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۲۱</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">مسئولیت‌پذیری و دایرهٔ بندگی</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q21')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">جواد و دوستانش هنگام بازی شیشهٔ همسایه را شکستند و از ترس می‌خواستند تقصیر را به گردن یکی از بچه‌های بی‌زبان محله بیندازند. چه تصمیم درستی به آنها پیشنهاد می‌دهید تا از دایرهٔ بندگی خارج نشوند؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q21" onclick="toggleAnswer('l5-q21')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q21" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: پذیرش مسئولیت، پرهیز از تهمت به بی‌گناه، عذرخواهی از همسایه و جبران خسارت.</span>
+            <p class="answer-detail">تهمت زدن به یک کودک بی‌گناه برای فرار از مسئولیت، گناهی بزرگ‌تر از شکستن شیشه است و انسان را از دایرهٔ بندگی خدا خارج می‌کند. تصمیم درست این است که جواد و دوستانش با توکل بر خدا شجاعت به خرج دهند، در خانهٔ همسایه را بزنند، حقیقت را بگویند، عذرخواهی کنند و با همکاری یکدیگر هزینهٔ شیشه را جبران نمایند؛ چون خدا با راستگویان و توکل‌کنندگان است.</p>
+            
+            <span class="answer-ref">مستند: درس پنجم، سؤالات پایان درس، سؤال ۲</span>
+          </div>
+        </article>
+        <article class="q-card " id="card-l5-q22">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۲۲</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">مفهوم مناجات و تنهایی</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l5-q22')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">مناجات پایانی درس پنجم با عنوان «ای خدای انسان‌های تنها!» چه رابطه‌ای با بخش «تلنگر» دارد و چه پیامی به ما می‌دهد؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l5-q22" onclick="toggleAnswer('l5-q22')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l5-q22" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: نشان می‌دهد در لحظاتی که دیگران تنهایمان می‌گذارند، خدا نزدیک‌ترین دوست، طبیب، همراه و رهنمای ماست.</span>
+            <p class="answer-detail">در بخش تلنگر آموختیم که تنهایی یک انتخاب است و خداوند طبق آیهٔ «هو معكم أین ما كنتم» همیشه با ماست. مناجات پایانی این پیام را در قالب دعا به جان ما می‌نشاند و می‌آموزد که خدا دوستِ بی‌دوستان («یا حبیبَ من لا حبیبَ له»)، طبیبِ بی‌طبیبان، پاسخگویِ بی‌یاوران، همراهِ بی‌همراهان و همدمِ انسان‌های تنهاست؛ بنابراین با پناه بردن به او، هیچ انسانی بی‌کس و تنها نخواهد ماند.</p>
+            <blockquote class="answer-verse">يَا حَبِيبَ مَنْ لَا حَبِيبَ لَهُ، يَا طَبِيبَ مَنْ لَا طَبِيبَ لَهُ، يَا رَفِيقَ مَنْ لَا رَفِيقَ لَهُ</blockquote>
+            <span class="answer-ref">مستند: درس پنجم، بخش تلنگر و مناجات</span>
+          </div>
+        </article></div>
+            </div>
+          </section>
+
+          <section class="lesson-block" aria-labelledby="lesson-heading-6">
+            <div class="lesson-header is-lesson-6">
+              <div><h2 class="lesson-title" id="lesson-heading-6">درس ششم: نگهبان همیشه بیدار</h2>
+                <p class="lesson-subtitle">دفاع مقدس، اصحاب کهف (بخش ۲) و خشوع، طوفان طبس و فلسفهٔ عربی خواندن نماز</p></div>
+              <span class="badge-emerald">۲۲ سؤال فعال</span>
+            </div>
+            
+            <div class="category-group">
+              <h3 class="category-heading"><span class="category-dot " aria-hidden="true"></span>
+                <span>بخش اول: سؤالات جای خالی (۷ سؤال)</span>
+              </h3>
+              <div class="questions-list">
+        <article class="q-card is-lesson-6" id="card-l6-q1">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱</span>
+              <span class="tag-type">جای خالی</span>
+              <span class="tag-topic">دفاع مقدس و سردشت</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q1')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">در طول هشت سال دفاع مقدس، کشور <span class="blank-line">........</span> به صدام بمب‌های شیمیایی می‌داد که بسیاری از رزمندگان و مردم شهر <span class="blank-line">........</span> در استان آذربایجان غربی با آنها شهید یا جانباز شدند.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q1" onclick="toggleAnswer('l6-q1')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q1" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: آلمان — سردشت</span>
+            <p class="answer-detail">در حالی که بسیاری از کشورها از صدام حمایت می‌کردند، هیچ کشوری حاضر نبود حتی سیم خاردار به ایران بفروشد؛ با این حال رزمندگان با اتکا به خدا از خاک کشور دفاع کردند.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، خاطرهٔ پدربزرگ</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q2">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۲</span>
+              <span class="tag-type">جای خالی</span>
+              <span class="tag-topic">آیةالکرسی</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q2')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">در آیهٔ ۲۵۵ سورهٔ بقره (آیةالکرسی) می‌خوانیم: «لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ»؛ یعنی خداوند را نه <span class="blank-line">........</span> فرا می‌گیرد و نه <span class="blank-line">........</span>.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q2" onclick="toggleAnswer('l6-q2')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q2" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: چُرت — خواب</span>
+            <p class="answer-detail">این آیه نشان می‌دهد اگرچه اصحاب کهف در غار خواب بودند، اما پروردگار همیشه بیدارشان از آنها محافظت می‌کرد.</p>
+            <blockquote class="answer-verse">لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ</blockquote>
+            <span class="answer-ref">مستند: سورهٔ بقره، آیهٔ ۲۵۵ (آیةالکرسی)</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q3">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۳</span>
+              <span class="tag-type">جای خالی</span>
+              <span class="tag-topic">بیداری اصحاب کهف</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q3')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">خواب اصحاب کهف در غار <span class="blank-line">........</span> سال طول کشید و پس از بیدار شدن آنها، دیگر خبری از دقیانوس نبود و حاکمی <span class="blank-line">........</span> بر سرزمین اقسوس حکومت می‌کرد.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q3" onclick="toggleAnswer('l6-q3')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q3" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: ۳۰۹ — خداپرست</span>
+            <p class="answer-detail">پس از ۳۰۹ سال، ظاهر تملیخا و دوستانش هیچ تغییری نکرده بود و آنها تصور می‌کردند یک روز یا کمتر خوابیده‌اند.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، ادامهٔ سرگذشت اصحاب کهف</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q4">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۴</span>
+              <span class="tag-type">جای خالی</span>
+              <span class="tag-topic">لقمهٔ حرام</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">پیامبر خدا (ص) فرموده‌اند: عبادتی که همراه با خوردن <span class="blank-line">........</span> است، همچون ساختن خانه‌ای بر روی <span class="blank-line">........</span> است.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q4" onclick="toggleAnswer('l6-q4')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q4" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: حرام — شن روان</span>
+            <p class="answer-detail">به همین دلیل تملیخا هنگام فرستادن به شهر برای خرید غذا، نخستین شرطش تهیهٔ «غذای حلال» بود تا بندگی‌شان پایدار بماند.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، حدیث پیامبر (ص) به نقل از عدّة الدّاعی</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q5">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۵</span>
+              <span class="tag-type">جای خالی</span>
+              <span class="tag-topic">مفهوم خشوع</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q5')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt"><span class="blank-line">........</span> یعنی قلب انسان در برابر خدا و فرمان او <span class="blank-line">........</span> باشد و اصحاب کهف نیز چنین بودند.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q5" onclick="toggleAnswer('l6-q5')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q5" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: خشوع — تسلیم</span>
+            <p class="answer-detail">بر اساس آیات ۴۵ و ۴۶ سورهٔ بقره، نماز کاری بزرگ و سخت است مگر برای خاشعان که به دیدار پروردگار و بازگشت به سوی او ایمان دارند.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، گفت‌وگوی بشیر دربارهٔ خشوع</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q6">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۶</span>
+              <span class="tag-type">جای خالی</span>
+              <span class="tag-topic">طوفان طبس</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q6')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">عملیات نظامی آمریکا در کویر ایران برای بمباران خانهٔ امام خمینی و آزادی ۵۲ گروگان، <span class="blank-line">«........»</span> نام داشت که به وسیلهٔ <span class="blank-line">........</span> در صحرای طبس شکست خورد.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q6" onclick="toggleAnswer('l6-q6')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q6" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: پنجهٔ عقاب — طوفان شن</span>
+            <p class="answer-detail">برخلاف پیش‌بینی هواشناسی آمریکا مبنی بر آرام بودن آسمان کویر، طوفان شن رخ داد و با برخورد یک بالگرد به هواپیما و انفجار آن، عملیات شکست خورد.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، قصهٔ «طوفانی که مأمور خدا بود»</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q7">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۷</span>
+              <span class="tag-type">جای خالی</span>
+              <span class="tag-topic">احکام جهر و اخفات</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q7')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">بلند خواندن حمد و سورهٔ نمازهای صبح، مغرب و عشا تنها بر <span class="blank-line">........</span> واجب است و آهسته خواندن در نماز مثل <span class="blank-line">........</span> کردن است.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q7" onclick="toggleAnswer('l6-q7')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q7" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: مردان — زمزمه</span>
+            <p class="answer-detail">همچنین بلند خواندن حمد و سوره به حرف زدن عادی ما با یکدیگر شباهت دارد (نه داد و فریاد زدن).</p>
+            
+            <span class="answer-ref">مستند: درس ششم، بخش سؤال و جواب احکام</span>
+          </div>
+        </article></div>
+            </div>
+            <div class="category-group">
+              <h3 class="category-heading"><span class="category-dot is-short" aria-hidden="true"></span>
+                <span>بخش دوم: سؤالات کوتاه پاسخ (۷ سؤال)</span>
+              </h3>
+              <div class="questions-list">
+        <article class="q-card is-lesson-6" id="card-l6-q8">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۸</span>
+              <span class="tag-type">کوتاه پاسخ</span>
+              <span class="tag-topic">حفاظت الهی در غار</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q8')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">خداوند در طول خواب طولانی اصحاب کهف، چگونه از سلامت بدن آنها و نیز از گزند لشکر دقیانوس محافظت کرد؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q8" onclick="toggleAnswer('l6-q8')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q8" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: بدنشان را به راست و چپ می‌گرداند تا سالم بماند و وحشت شدیدی از آنها در دل لشکریان انداخت.</span>
+            <p class="answer-detail">طبق آیهٔ ۱۸ سورهٔ کهف، خدا آنها را در خواب به سمت راست و چپ می‌گرداند تا بدنشان آسیب نبیند؛ و چنان ترس و وحشتی از آنها در دل دیگران انداخت که هر کس از لشکر دقیانوس به دهانهٔ غار نگاه می‌کرد، از شدت ترس فرار می‌کرد.</p>
+            <blockquote class="answer-verse">وَتَحْسَبُهُمْ أَيْقَاظًا وَهُمْ رُقُودٌ وَنُقَلِّبُهُمْ ذَاتَ الْيَمِينِ وَذَاتَ الشِّمَالِ</blockquote>
+            <span class="answer-ref">مستند: سورهٔ کهف، آیهٔ ۱۸</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q9">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۹</span>
+              <span class="tag-type">کوتاه پاسخ</span>
+              <span class="tag-topic">بیداری اصحاب کهف</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q9')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">وقتی اصحاب کهف پس از ۳۰۹ سال بیدار شدند، نخستین نگرانی معنوی یکی از آنها چه بود؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q9" onclick="toggleAnswer('l6-q9')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q9" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: حسرت خورد که «حیف؛ دیشب از عبادت خدا غافل شدیم!»</span>
+            <p class="answer-detail">آنها پس از حدس زدن مدت خوابشان (یک روز یا کمتر)، بلافاصله یکی از آنها از غفلت شبانه از عبادت پروردگار اظهار تأسف کرد که نشان‌دهندهٔ دغدغهٔ عمیق بندگی آنها بود.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، سورهٔ کهف، آیهٔ ۱۹</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q10">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۰</span>
+              <span class="tag-type">کوتاه پاسخ</span>
+              <span class="tag-topic">نگرانی تملیخا در شهر</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q10')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">تملیخا هنگام رفتن به شهر برای تهیهٔ غذا بر چه دو نکتهٔ مهم تأکید کرد؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q10" onclick="toggleAnswer('l6-q10')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q10" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: ۱) تهیهٔ غذای حلال؛ ۲) مراقبت برای شناسایی نشدن و حفظ دین تا رستگاری ابدی را از دست ندهند.</span>
+            <p class="answer-detail">او گفت باید غذایی حلال تهیه شود و مراقب باشند کسی او را نشناسد؛ زیرا در صورت دستگیری، آنها را به اقسوس برگردانده، شکنجه می‌کنند یا مجبورشان می‌کنند دینشان را رها کنند که در آن صورت عاقبت‌به‌خیر نخواهند شد.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، سورهٔ کهف، آیهٔ ۲۰</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q11">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۱</span>
+              <span class="tag-type">کوتاه پاسخ</span>
+              <span class="tag-topic">هدف آفرینش</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q11')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">آیهٔ «أَفَحَسِبْتُمْ أَنَّمَا خَلَقْنَاكُمْ عَبَثًا وَأَنَّكُمْ إِلَيْنَا لَا تُرْجَعُونَ» به کدام موضوع اصلی اشاره دارد؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q11" onclick="toggleAnswer('l6-q11')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q11" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: زندگی ابدی (معاد و هدفمند بودن آفرینش).</span>
+            <p class="answer-detail">این آیه (سورهٔ مؤمنون، آیهٔ ۱۱۵) می‌فرماید آیا گمان کرده‌اید شما را بیهوده آفریده‌ایم و به سوی ما بازنمی‌گردید؟ بنابراین مستقیم بر حقیقت «زندگی ابدی و بازگشت به پیشگاه خدا» تأکید دارد.</p>
+            <blockquote class="answer-verse">أَفَحَسِبْتُمْ أَنَّمَا خَلَقْنَاكُمْ عَبَثًا وَأَنَّكُمْ إِلَيْنَا لَا تُرْجَعُونَ</blockquote>
+            <span class="answer-ref">مستند: سورهٔ مؤمنون، آیهٔ ۱۱۵ + سؤال ۱ پایان درس</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q12">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۲</span>
+              <span class="tag-type">کوتاه پاسخ</span>
+              <span class="tag-topic">پیش‌زمینهٔ طبس</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q12')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">دو واقعهٔ مهم ۱۷ شهریور و ۲۵ شهریور ۱۳۵۷ که در ابتدای داستان «طوفانی که مأمور خدا بود» ذکر شده، چه بودند؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q12" onclick="toggleAnswer('l6-q12')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q12" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: ۱۷ شهریور: کشتار مردم در تهران؛ ۲۵ شهریور: زلزلهٔ ویرانگر طبس.</span>
+            <p class="answer-detail">در ۱۷ شهریور ۱۳۵۷ رژیم شاه مردم بی‌گناه را در خیابان‌های تهران به خاک و خون کشید و هشت روز بعد، در ۲۵ شهریور ۱۳۵۷ زلزلهٔ بزرگی شهر طبس را ویران کرد و جان بسیاری از ساکنانش را گرفت.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، قصهٔ طبس</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q13">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۳</span>
+              <span class="tag-type">کوتاه پاسخ</span>
+              <span class="tag-topic">وابستگی رژیم پهلوی</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q13')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">خاطرهٔ تاج‌الملوک (مادر محمدرضا پهلوی) دربارهٔ جنگ آمریکا و ویتنام چه واقعیتی را دربارهٔ شاه ایران نشان می‌دهد؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q13" onclick="toggleAnswer('l6-q13')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q13" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: وابستگی کامل شاه به آمریکا تا جایی که حتی بدون اطلاع او هواپیماهای ایران را به ویتنام برده بودند.</span>
+            <p class="answer-detail">محمدرضا پهلوی که رسماً شاه و فرماندهٔ کل قوا بود، با ناراحتی به مادرش گفته بود بدون اطلاع من هواپیماهایمان را به ویتنام برده‌اند؛ این نشان می‌دهد آمریکا اختیاردار اصلی رژیم پهلوی بود.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، قصهٔ طبس</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q14">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۴</span>
+              <span class="tag-type">کوتاه پاسخ</span>
+              <span class="tag-topic">تشخیص صحت نماز</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q14')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">حکم نماز این سه نفر را مشخص کنید: ۱) امیر از روی خجالت نماز مغرب را آهسته می‌خواند؛ ۲) پارسا از روی فراموشی نماز صبح را آهسته می‌خواند؛ ۳) نرگس نماز مغرب و عشا را آهسته می‌خواند.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q14" onclick="toggleAnswer('l6-q14')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q14" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: ۱) امیر: باطل؛ ۲) پارسا: صحیح؛ ۳) نرگس: صحیح.</span>
+            <p class="answer-detail">۱) نماز امیر باطل است، چون مرد است و عمداً (از روی خجالت) بلند نخوانده؛ ۲) نماز پارسا صحیح است، چون به دلیل فراموشی بوده است؛ ۳) نماز نرگس صحیح است، چون بلند خواندن بر خانم‌ها واجب نیست.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، ایستگاه تفکر پایان بخش احکام</span>
+          </div>
+        </article></div>
+            </div>
+            <div class="category-group">
+              <h3 class="category-heading"><span class="category-dot is-long" aria-hidden="true"></span>
+                <span>بخش سوم: سؤالات بلند پاسخ / تشریحی (۸ سؤال)</span>
+              </h3>
+              <div class="questions-list">
+        <article class="q-card is-lesson-6" id="card-l6-q15">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۵</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">امداد الهی در دفاع مقدس</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q15')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">در خاطرات پدربزرگ راوی از هشت سال دفاع مقدس، چه نشانه‌هایی از یاری و کمک خداوند به رزمندگان بیان شده است؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q15" onclick="toggleAnswer('l6-q15')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q15" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: استقامت ۸ ساله در اوج تحریم و حمایت دشمن از صدام، حفظ تمام خاک وطن، و حوادث غیرمنتظرهٔ طبیعی به نفع رزمندگان.</span>
+            <p class="answer-detail">پدربزرگ که جانباز شیمیایی است، سه نشانهٔ آشکار را بیان کرد: ۱) با وجود ارتش قدرتمند صدام و حمایت کشورهایی مثل آلمان با بمب شیمیایی و تحریم کامل ایران (حتی نفروختن سیم خاردار)، رزمندگان ۸ سال دفاع کردند و یک وجب از خاک ایران را ندادند؛ ۲) اگر معیار فقط قدرت نظامی بود ایران باید همان سال اول شکست می‌خورد، ولی با اتکا به خدا مشکلات عملیات‌ها به شکل عجیبی حل می‌شد؛ ۳) به اعتراف اسیر عراقی، هنگام حملهٔ رزمندگان ایرانی گاهی بادهای تند یا باران‌های شدید برخلاف پیش‌بینی می‌بارید و نقشه‌های دشمن را به هم می‌ریخت.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، بخش آغازین درس</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q16">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۶</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">مقایسهٔ ایمان به ابدیت</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q16')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">رفتار کسانی که به زندگی ابدی (آخرت) ایمان دارند با کسانی که به این حقیقت ایمان ندارند چه تفاوتی دارد؟ با ذکر یک مثال توضیح دهید.</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q16" onclick="toggleAnswer('l6-q16')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q16" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: مؤمنان به آخرت به رضایت خدا و حلال و حرام پایبندند، اما بی‌توجهان به ابدیت تنها به سود آنی و دنیوی می‌اندیشند.</span>
+            <p class="answer-detail">کسانی که به ابدیت ایمان دارند: ۱) به فکر سرانجام زندگی خود در آخرت هستند؛ ۲) در کسب روزی و تصمیم‌ها به حلال و حرام و رضایت خدا اهمیت می‌دهند؛ ۳) با خشوع در برابر فرمان خدا تسلیم‌اند و در سختی‌ها صبر می‌کنند. در مقابل، کسانی که ایمان به ابدیت ندارند زندگی را در دنیا خلاصه می‌کنند و حاضرند برای سود مادی دروغ بگویند یا حرام‌خواری کنند. مثال: فردی در موقعیت کسب سود فراوان از طریق دروغگویی، به خاطر ایمان به ابدیت و رستگاری، راستگویی را انتخاب می‌کند.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، ایستگاه تفکر + سؤالات ۳ و ۴ پایان درس</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q17">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۷</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">تفسیر تشبیه پیامبر (ص)</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q17')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">چرا پیامبر اکرم (ص) عبادت همراه با خوردن مال حرام را به «ساختن خانه‌ای بر روی شن روان» تشبیه فرموده‌اند؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q17" onclick="toggleAnswer('l6-q17')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q17" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: زیرا شن روان ثبات ندارد و خانه را فرو می‌ریزد؛ لقمهٔ حرام هم پایهٔ معنوی عبادت را از بین می‌برد.</span>
+            <p class="answer-detail">هر بنای استواری نیازمند پی و زیربنای محکم است. اگر کسی خانه‌ای را با زحمت زیاد بسازد اما زیر آن شن روان باشد، با کوچک‌ترین حرکتی کل بنا فرو می‌ریزد و زحمتش هدر می‌رود. در بندگی خدا نیز لقمهٔ حلال زیربنای سلامت روح و قلب است؛ اگر انسانی عبادت کند اما مال و غذای حرام بخورد، دلش نورانیت و ثبات پیدا نمی‌کند و عبادت‌هایش بی‌اثر و بی‌نتیجه می‌ماند.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، ایستگاه تفکر و سؤال ۲ پایان درس</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q18">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۸</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">خشوع، صبر و نماز</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q18')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">بر اساس آیات ۴۵ و ۴۶ سورهٔ بقره، دو ابزار یاری‌گر انسان در زندگی چیست و چرا نماز فقط برای خاشعان آسان است؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q18" onclick="toggleAnswer('l6-q18')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q18" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: صبر و نماز؛ زیرا خاشعان با قلبی تسلیم، به دیدار خدا و بازگشت به سوی او باور دارند.</span>
+            <p class="answer-detail">قرآن کریم می‌فرماید در زندگی از «صبر» و «نماز» کمک بگیرید و تأکید می‌کند که نماز کاری بسیار بزرگ و سنگین است، مگر برای انسان‌های «خاشع»؛ یعنی کسانی که قلبشان در برابر فرمان خدا تسلیم است و می‌دانند پس از مرگ حتماً با پاداش پروردگار صاحباختیارشان روبه‌رو شده و به سوی او بازمی‌گردند. همین باور عمیق به ملاقات خداست که نماز را برای خاشعان شیرین و سبک می‌سازد.</p>
+            <blockquote class="answer-verse">وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى الْخَاشِعِينَ ۝ الَّذِينَ يَظُنُّونَ أَنَّهُمْ مُلَاقُو رَبِّهِمْ وَأَنَّهُمْ إِلَيْهِ رَاجِعُونَ</blockquote>
+            <span class="answer-ref">مستند: سورهٔ بقره، آیات ۴۵ و ۴۶</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q19">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۱۹</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">نقشهٔ عملیات پنجهٔ عقاب</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q19')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">پس از تسخیر سفارت آمریکا در ۱۳ آبان ۱۳۵۸، نقشهٔ عملیات «پنجهٔ عقاب» آمریکا شامل چه مراحلی بود و چرا در صحرای طبس شکست خورد؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q19" onclick="toggleAnswer('l6-q19')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q19" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: ورود با ۸ بالگرد و ۶ هواپیما برای بمباران جماران و آزادی ۵۲ گروگان؛ شکست به دلیل نقص فنی بالگردها و طوفان شن شدید.</span>
+            <p class="answer-detail">دولتمردان آمریکا تصمیم گرفتند در شب اول ۸ بالگرد و ۶ هواپیمای غول‌پیکر (۳ سوخت‌رسان و ۳ نفربر حامل تکاور) را در فرودگاه متروکه‌ای در کویر طبس فرود بیاورند و پس از سوخت‌گیری به نزدیکی تهران بروند تا در شب دوم جماران و محل مسئولان را بمباران کنند و ۵۲ گروگان را آزاد سازند. اما پیش از رسیدن به کویر ۲ بالگرد دچار نقص فنی شدند، در کویر برخلاف پیش‌بینی هواشناسی باد و طوفان شن برخاست و بالگرد سوم از کار افتاد. با صدور دستور لغو عملیات و هنگام برخاستن، طوفان شدید شد، دید خلبان‌ها از بین رفت، یک بالگرد به هواپیما خورد و هر دو منفجر شدند که ۸ تکاور آمریکایی کشته شدند و بقیه فرار کردند.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، قصهٔ «طوفانی که مأمور خدا بود»</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q20">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۲۰</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">فلسفهٔ عربی خواندن نماز</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q20')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">اگر بخواهید مانند عرفان، دلیل عربی خواندن نماز را برای خواهر کوچکتان با مثال «نسخهٔ پزشک» توضیح دهید، چه می‌گویید؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q20" onclick="toggleAnswer('l6-q20')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q20" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: عبادت مانند نسخهٔ پزشک است که فقط در صورت اجرای دقیق طبق دستور سازنده‌اش (خداوند) اثر واقعی خود را می‌گذارد.</span>
+            <p class="answer-detail">همان‌طور که وقتی بیمار می‌شویم و پزشک نسخه‌ای می‌نویسد، دارو زمانی ما را خوب می‌کند که دقیقاً همان عدد، همان ساعت و با همان روشِ گفته شده مصرف شود؛ عبادت و نماز هم نسخهٔ معنوی خداوند برای رشد روح ماست. خدا که از زبان و دل همهٔ انسان‌ها آگاه است، به وسیلهٔ پیامبرش (ص) روش، زمان و زبان دقیق نماز را به عربی مشخص کرده است تا در سراسر جهان وحدت ایجاد شود و اثر کامل معنوی خود را بر جان انسان بگذارد.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، بخش احکام + سؤال ۵ پایان درس</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q21">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۲۱</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">مناظرهٔ حاج آقا رحیم ارباب</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q21')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">حاج آقا رحیم ارباب با بررسی سه کلمه از «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ»، چگونه نوجوانان را قانع کرد که ترجمهٔ فارسی جایگزین درستی برای نماز عربی نیست؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q21" onclick="toggleAnswer('l6-q21')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q21" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: نشان داد «اللّه» اسم خاص و غیرقابل ترجمه است، «بخشنده» معنای همگانی «رحمان» را ندارد و «مهربان» معنای خاص «رحیم» را نمی‌رساند.</span>
+            <p class="answer-detail">ایشان ابتدا با پرسش‌های فیزیک، شیمی و زیست غرور علمی نوجوانان را فرو نشاند و سپس ترجمهٔ «بسم اللّه الرّحمن الرّحیم» را سنجید: ۱) کلمهٔ «اللّه» اسم خاص پروردگار است و اسم خاص را نمی‌توان ترجمه کرد (همان گونه که نام «حسن» را به جای خودش «زیبا» صدا نمی‌زنند)؛ ۲) ترجمهٔ «بخشنده» برای «رحمان» کامل نیست، چون همگانی بودن رحمت خدا برای مؤمن و کافر را نمی‌رساند؛ ۳) ترجمهٔ «مهربان» برای «رحیم» کامل نیست، چون رحیم به معنای مهربانی خاص خدا نسبت به بندگان مؤمن اوست. بدین ترتیب نوجوانان متوجه نقص ترجمه شدند و عربی خواندن نماز را پذیرفتند.</p>
+            
+            <span class="answer-ref">مستند: درس ششم، خاطرهٔ دکتر محمدجواد شریعت از حاج آقا رحیم ارباب</span>
+          </div>
+        </article>
+        <article class="q-card is-lesson-6" id="card-l6-q22">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">۲۲</span>
+              <span class="tag-type">بلند پاسخ / تشریحی</span>
+              <span class="tag-topic">تدبر در نگهبان همیشه بیدار</span>
+            </div>
+            <button type="button" class="mastery-btn" aria-pressed="false" onclick="toggleMastery('l6-q22')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>ثبت تسلط</span>
+            </button>
+          </div>
+          <p class="q-prompt">تدبر در جملهٔ «لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ» چه احساس و تأثیری در مواجهه با حوادث و نگرانی‌های زندگی ایجاد می‌کند؟</p>
+          <div class="q-actions">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="ans-l6-q22" onclick="toggleAnswer('l6-q22')">
+              <span>نمایش پاسخ تشریحی</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="q-answer" id="ans-l6-q22" hidden>
+            <span class="answer-key-pill">پاسخ کلیدی: اضطراب را به آرامش و توکل تبدیل می‌کند، چون می‌فهمیم خدا هرگز غافل نمی‌شود و همیشه مراقب ماست.</span>
+            <p class="answer-detail">انسان در برابر سختی‌ها و حوادث ناگهانی گاهی دچار ترس و بی‌قراری می‌شود، زیرا ناخودآگاه خدا را با توانایی محدود انسان می‌سنجد و گمان می‌کند ممکن است حواس او پرت شود. اما با تدبر در آیةالکرسی («خدا را نه چُرت فرا می‌گیرد و نه خواب») درمی‌یابیم که نگهبان هستی هیچ‌گاه خسته و غافل نمی‌شود؛ همان‌طور که از اصحاب کهف در خواب و از رزمندگان و ایران در طوفان طبس محافظت کرد، در همهٔ لحظات بیدار و حامی بندگانش است و این یقین آرامشی عمیق به دل می‌بخشد.</p>
+            <blockquote class="answer-verse">لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ</blockquote>
+            <span class="answer-ref">مستند: درس ششم، تلنگر و ایستگاه تفکر</span>
+          </div>
+        </article></div>
+            </div>
+          </section>
+    </main>
+
+    <!-- Empty State -->
+    <section class="empty-state" id="empty-state" hidden>
+      <p class="q-prompt">هیچ سؤالی با فیلترها یا عبارت جست‌وجوشدهٔ فعلی یافت نشد.</p>
+      <button type="button" class="btn-primary" onclick="clearAllFilters()">نمایش دوبارهٔ همهٔ سؤالات</button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <span>منبع محتوا: کتاب درسی «از من تا خدا» پایه هشتم (درس ۵ و ۶)</span>
+      <span>طراحی و تنظیم: ایلیا صادقی (کلاس ۸/۲) • استاد: جناب آقای عظیمی</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTIONS = [
+      // ===================== درس پنجم: جای خالی (۷ سؤال) =====================
+      {
+        id: `l5-q1`,
+        lesson: 5,
+        num: 1,
+        type: `blank`,
+        topic: `داستان اصحاب کهف`,
+        prompt: `حاکم ستمگر داستان اصحاب کهف <span class="blank-line">........</span> نام داشت و جوان مؤمنی که هم‌صحبت بشیر بود و تصمیم خروج از شهر را با دوستانش پیش برد، <span class="blank-line">........</span> بود.`,
+        shortAnswer: `دقیانوس — تملیخا`,
+        answer: `تملیخا و دوستانش در دربار حاکمی ستمگر به نام دقیانوس زندگی می‌کردند و پس از آنکه عقیدهٔ توحیدی خود را علنی کردند، برای حفظ جانشان مخفیانه از شهر خارج شدند.`,
+        verse: ``,
+        ref: `درس پنجم، متن ابتدای درس`
+      },
+      {
+        id: `l5-q2`,
+        lesson: 5,
+        num: 2,
+        type: `blank`,
+        topic: `تدبیر و حفظ جان`,
+        prompt: `همیشه راهِ درست در برابر ستمگران مبارزهٔ مستقیم نیست؛ گاهی وظیفهٔ انسان <span class="blank-line">........</span> و <span class="blank-line">........</span> است.`,
+        shortAnswer: `سکوت — حفظ جان`,
+        answer: `بشیر به راوی یادآوری می‌کند که چون تملیخا و دوستانش در صورت مبارزه کشته می‌شدند، به پیشنهاد یکی از دوستانشان تصمیم گرفتند برای حفظ جان خود به غاری پناه ببرند.`,
+        verse: ``,
+        ref: `درس پنجم، سورهٔ کهف، آیهٔ ۱۶`
+      },
+      {
+        id: `l5-q3`,
+        lesson: 5,
+        num: 3,
+        type: `blank`,
+        topic: `هدایت حقیقت‌جویان`,
+        prompt: `بر اساس آیهٔ ۶۹ سورهٔ عنکبوت، خداوند کسانی را که در راه او تلاش و کوشش کنند، قطعاً به <span class="blank-line">........</span> هدایت خواهد کرد و خداوند با <span class="blank-line">........</span> است.`,
+        shortAnswer: `راه‌های خود — نیکوکاران`,
+        answer: `وقتی چوپانِ حقیقت‌جو مدت‌ها برای شناخت خالق آسمان و زمین تلاش کرده بود، خداوند اصحاب کهف را سر راه او قرار داد تا دستش را بگیرد و راه درست را نشانش دهد.`,
+        verse: `وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا وَإِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ`,
+        ref: `سورهٔ عنکبوت، آیهٔ ۶۹`
+      },
+      {
+        id: `l5-q4`,
+        lesson: 5,
+        num: 4,
+        type: `blank`,
+        topic: `تدبیر الهی در غار`,
+        prompt: `جهت دهانهٔ غار اصحاب کهف به گونه‌ای بود که هنگام طلوع خورشید، نور به سمت <span class="blank-line">........</span> غار متمایل می‌شد و هنگام غروب به سمت <span class="blank-line">........</span> متمایل می‌گشت.`,
+        shortAnswer: `راست — چپ`,
+        answer: `این چرخش دقیق نور خورشید نشانهٔ تدبیر حکیمانهٔ خداوند بود تا در مدت طولانی اقامت در غار، بدن آنها نور کافی برای سلامتی دریافت کند و آزار نبیند.`,
+        verse: `وَتَرَى الشَّمْسَ إِذَا طَلَعَتْ تَزَاوَرُ عَنْ كَهْفِهِمْ ذَاتَ الْيَمِينِ وَإِذَا غَرَبَتْ تَقْرِضُهُمْ ذَاتَ الشِّمَالِ`,
+        ref: `سورهٔ کهف، آیهٔ ۱۷`
+      },
+      {
+        id: `l5-q5`,
+        lesson: 5,
+        num: 5,
+        type: `blank`,
+        topic: `تلنگر`,
+        prompt: `قرآن کریم در آیهٔ ۴ سورهٔ حدید دربارهٔ حضور همیشگی پروردگار می‌فرماید: او <span class="blank-line">........</span> هر جا که باشید و خدا به آنچه انجام می‌دهید، <span class="blank-line">........</span>.`,
+        shortAnswer: `با شماست — بیناست`,
+        answer: `بر همین اساس، تنهایی یک انتخاب است؛ اگرچه ممکن است دیگران ما را تنها بگذارند، اما خداوند همیشه همراه و ناظر اعمال ماست.`,
+        verse: `هُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ وَاللَّهُ بِمَا تَعْمَلُونَ بَصِيرٌ`,
+        ref: `سورهٔ حدید، آیهٔ ۴`
+      },
+      {
+        id: `l5-q6`,
+        lesson: 5,
+        num: 6,
+        type: `blank`,
+        topic: `قصهٔ تینا ماری`,
+        prompt: `خانم تینا ماری که در ایالت <span class="blank-line">........</span> آمریکا زندگی می‌کرد و پدرش <span class="blank-line">........</span> بود، پس از مطالعهٔ سورهٔ توحید مسلمان شد و نام نجمه را برگزید.`,
+        shortAnswer: `تگزاس — کشیش`,
+        answer: `تینا ماری در خانوادهٔ کشیش کلیسای تگزاس بزرگ شد، اما به واسطهٔ یک دانشجوی ایرانی با قرآن آشنا گردید و امروز خادم حرم احمد بن موسی شاهچراغ (ع) است.`,
+        verse: ``,
+        ref: `درس پنجم، قصهٔ «سورهٔ توحید و یک تحول بزرگ»`
+      },
+      {
+        id: `l5-q7`,
+        lesson: 5,
+        num: 7,
+        type: `blank`,
+        topic: `احکام و معارف نماز`,
+        prompt: `صفت <span class="blank-line">«........»</span> بیانگر مهربانی عمومی خدا شامل مؤمن و کافر است، اما صفت <span class="blank-line">«........»</span> به معنای مهربانی ویژهٔ خدا فقط برای مؤمنان است.`,
+        shortAnswer: `رحمان — رحیم`,
+        answer: `نعمت‌های دنیایی و فرصت رشد مانند باران، نشانهٔ رحمانیت خداست که به همه می‌رسد؛ اما پاداش‌های ویژه، ده برابر شدن ثواب و مهلت توبه و بخشش مخصوص رحیمیت خدا برای مؤمنان است.`,
+        verse: ``,
+        ref: `درس پنجم، بخش احکام «خدایی که بزرگ و مهربان است»`
+      },
+
+      // ===================== درس پنجم: کوتاه پاسخ (۷ سؤال) =====================
+      {
+        id: `l5-q8`,
+        lesson: 5,
+        num: 8,
+        type: `short`,
+        topic: `چوپان حقیقت‌جو`,
+        prompt: `چرا تملیخا با وجود نگرانی از لو رفتن، تمام ماجرای فرار از دست دقیانوس را برای چوپان تعریف کرد؟`,
+        shortAnswer: `چون در چهرهٔ چوپان پاکی و صداقت دید.`,
+        answer: `چوپان از ظاهر آنها تشخیص داد که درباری هستند؛ تملیخا نیز که پاکی و صداقت را در چهرهٔ چوپان مشاهده کرد، ماجرا را گفت و چوپان با شنیدن سخن او گریه کرد و با آنها همراه شد.`,
+        verse: ``,
+        ref: `درس پنجم، مسیر حرکت به سوی غار`
+      },
+      {
+        id: `l5-q9`,
+        lesson: 5,
+        num: 9,
+        type: `short`,
+        topic: `نشانه‌های لطف خدا`,
+        prompt: `دو نمونه از الطاف خداوند را که هنگام پناه بردن اصحاب کهف به غار در اختیارشان قرار گرفت، نام ببرید.`,
+        shortAnswer: `چوپان آشنا به منطقه و سگ باوفای نگهبان؛ غاری با چشمهٔ زلال، درختان پربار و نورگیری مناسب.`,
+        answer: `۱) همراهی چوپانِ آشنا به منطقه و سگ گلهٔ نگهبان و باوفایی که از پی آنها آمد؛ ۲) رسیدن به غاری که دارای چشمهٔ زلال، درختان پربار و جهت مناسب برای دریافت نور خورشید بود.`,
+        verse: ``,
+        ref: `درس پنجم، متن کتاب درسی`
+      },
+      {
+        id: `l5-q10`,
+        lesson: 5,
+        num: 10,
+        type: `short`,
+        topic: `توکل و تنبلی`,
+        prompt: `فرق میان «فرد تنبل» با «کسی که به خدا توکل می‌کند و تدبیر زندگی‌اش را به او می‌سپارد» چیست؟`,
+        shortAnswer: `فرد تنبل فکر و تصمیمی نمی‌گیرد، اما فرد متوکل فکر و تصمیم‌گیری می‌کند در چارچوب دستورهای خدا.`,
+        answer: `تنبلی یعنی انسان هیچ فکری نکند و تصمیمی نگیرد؛ در حالی که توکل و سپردن تدبیر زندگی به خدا یعنی برای زندگی خود فکر کنیم و تصمیم بگیریم، اما تصمیم‌هایمان از دایرهٔ دستورهای دین خدا خارج نباشد.`,
+        verse: ``,
+        ref: `درس پنجم، ایستگاه تفکر`
+      },
+      {
+        id: `l5-q11`,
+        lesson: 5,
+        num: 11,
+        type: `short`,
+        topic: `سؤالات تینا ماری`,
+        prompt: `دو پرسش اساسی که ذهن ماری (نجمه) را دربارهٔ آموزه‌های مسیحیت درگیر کرده بود، چه بود؟`,
+        shortAnswer: `۱) چگونه خدا پس از آفرینش خسته می‌شود و استراحت می‌کند؟ ۲) چگونه حضرت عیسی هم خداست و هم پسر و پیامبر خدا؟`,
+        answer: `نخست آنکه به او گفته بودند خدا پس از آفرینش جهان استراحت کرد و او می‌پرسید خدایی که خسته شود چه خدایی است؟ دوم آنکه می‌گفتند عیسی هم خداست، هم پیامبر خدا و هم پسر خدا که از نظر عقلی با هم سازگار نبود.`,
+        verse: ``,
+        ref: `درس پنجم، قصهٔ تینا ماری`
+      },
+      {
+        id: `l5-q12`,
+        lesson: 5,
+        num: 12,
+        type: `short`,
+        topic: `معجزهٔ امام رضا (ع)`,
+        prompt: `تینا ماری پس از شنیدن خبر بیماری سرطان پدرش چه اقدامی انجام داد و نتیجه چه شد؟`,
+        shortAnswer: `به زیارت حرم امام رضا (ع) رفت و از راه دور هم سلامتی پدر را خواست؛ پدرش کاملاً شفا یافت و با او آشتی کرد.`,
+        answer: `او با دلی شکسته به مشهد و حرم امام رضا (ع) رفت و سپس در تگزاس از راه دور دلش را راهی حرم کرد و سلامتی پدر را طلب نمود. در آزمایش جدید، پزشکان با تعجب دیدند اثری از سرطان نیست و پدرش پس از شفا با او آشتی کرد.`,
+        verse: ``,
+        ref: `درس پنجم، پایان قصهٔ تینا ماری`
+      },
+      {
+        id: `l5-q13`,
+        lesson: 5,
+        num: 13,
+        type: `short`,
+        topic: `حکم شرعی قرائت`,
+        prompt: `اگر فردی مدتی کلمهٔ «یُولَد» در سورهٔ توحید را به اشتباه «یُولِد» می‌خوانده، اما فکر می‌کرده درست است، تکلیف نمازهای گذشته‌اش چیست؟`,
+        shortAnswer: `نمازهای گذشته‌اش صحیح است و نیاز به قضا کردن ندارد.`,
+        answer: `به شرط آنکه در یادگیری نماز کوتاهی نکرده باشد و حقیقتاً تصور می‌کرده همان تلفظ صحیح است، تمام نمازهای گذشتهٔ او صحیح است و نیازی به قضا کردن ندارد.`,
+        verse: ``,
+        ref: `درس پنجم، بخش سؤال و جواب احکام`
+      },
+      {
+        id: `l5-q14`,
+        lesson: 5,
+        num: 14,
+        type: `short`,
+        topic: `سؤالات پایان درس`,
+        prompt: `آیا عبارت «دین همان تدبیر خدا برای زندگی انسان‌هاست» درست است یا نادرست؟ چرا؟`,
+        shortAnswer: `درست است؛ زیرا خداوند بر اساس علم کامل خود، برنامهٔ سعادت انسان را در دین قرار داده است.`,
+        answer: `درست است. خداوند نیازهای جسمی و روحی و مصلحت‌های واقعی انسان را می‌شناسد و دستورهای دینی را به عنوان برنامه و تدبیر دقیق برای رشد و خوشبختی انسان‌ها فرستاده است.`,
+        verse: ``,
+        ref: `درس پنجم، سؤالات پایان درس، سؤال ۱`
+      },
+
+      // ===================== درس پنجم: بلند پاسخ / تشریحی (۸ سؤال) =====================
+      {
+        id: `l5-q15`,
+        lesson: 5,
+        num: 15,
+        type: `long`,
+        topic: `چرایی نیاز به برنامهٔ الهی`,
+        prompt: `چرا انسان نمی‌تواند تنها با تکیه بر عقل و اندیشهٔ خود و بدون برنامهٔ خدا، تدبیر زندگی‌اش را به درستی به دست بگیرد؟`,
+        shortAnswer: `زیرا علم انسان محدود است و همیشه نیازها و مصلحت‌های واقعی خود را نمی‌شناسد.`,
+        answer: `بر اساس پاسخ بشیر در درس پنجم، انسان نه نیازهای جسمی و روحی خود را به صورت کامل می‌شناسد و نه همیشه می‌داند چه چیزی به صلاح واقعی اوست. بارها پیش می‌آید که انسان گمان می‌کند چیزی به نفع اوست، اما بعداً متوجه می‌شود به ضررش بوده است؛ بنابراین عاقلانه‌ترین راه آن است که تصمیم‌های خود را در دایرهٔ دستورهای خدایی قرار دهیم که به همه چیز آگاه است.`,
+        verse: ``,
+        ref: `درس پنجم، گفت‌وگوی راوی و بشیر + سؤال ۳ پایان درس`
+      },
+      {
+        id: `l5-q16`,
+        lesson: 5,
+        num: 16,
+        type: `long`,
+        topic: `عمل به ارزش‌ها در مدرسه`,
+        prompt: `راوی پس از بازگشت به زمان حال، در مدرسه با چه دو موقعیت امتحانی روبه‌رو شد و چگونه با الهام از تملیخا راه درست را انتخاب کرد؟`,
+        shortAnswer: `جلوگیری از مسخره کردن معلم در کلاس و خودداری از تماشای صحنه‌های نامناسب در زنگ تفریح.`,
+        answer: `در موقعیت اول، بچه‌های کلاس یکی از معلم‌ها را مسخره می‌کردند؛ راوی دانست که همراهی به معنای شریک شدن در گناه و سکوت به معنای تأیید کار زشت است. پس ایستاد، یادآوری کرد که آیا درست است معلم زحمت‌کش را مسخره کنیم، و با آرامش از جمع جدا شد. در موقعیت دوم در زنگ تفریح، عده‌ای دور گوشی موبایلی حلقه زده بودند تا صحنه‌های نامناسب ببینند؛ راوی این بار با اطمینان بیشتر تذکر داد که این کار هم خلاف قانون مدرسه و هم خلاف رضایت خداست و باعث شد چند نفر به فکر فرو روند و از آن جمع جدا شوند.`,
+        verse: ``,
+        ref: `درس پنجم، بازگشت راوی به مدرسه`
+      },
+      {
+        id: `l5-q17`,
+        lesson: 5,
+        num: 17,
+        type: `long`,
+        topic: `پاسخ سورهٔ توحید به شبهات`,
+        prompt: `توضیح دهید که هر یک از آیات سورهٔ توحید، چگونه پاسخ پرسش‌های تینا ماری (نجمه) دربارهٔ خداوند و حضرت عیسی را داد؟`,
+        shortAnswer: `«أحد» یکتایی خدا، «صمد» بی‌نیازی و خسته‌نشدن خدا، «لم یلد ولم یولد» نداشتن فرزند و «کفواً أحد» بی‌همتایی خدا را ثابت کرد.`,
+        answer: `تینا ماری با خواندن چهار آیهٔ سورهٔ توحید پاسخ ابهاماتش را یافت: ۱) «قُل هُوَ اللّهُ أَحَدٌ» (خدا یکی است): پس جز او خدایی نیست و حضرت عیسی خدا نیست؛ ۲) «اللّهُ الصَّمَدُ» (خدا به کسی وابسته نیست و همه به او وابسته‌اند): پس خدای واقعی خسته نمی‌شود و نیاز به استراحت ندارد؛ ۳) «لَم یَلِد وَلَم یولَد» (خدا نه زاده شده و نه می‌زاید): پس عیسی پسر خدا نیست؛ ۴) «وَلَم یَكُن لَهُ كُفُوًا أَحَدٌ» (برای خدا هیچ همتایی نیست): پس آموزه‌های نادرست دربارهٔ همتا قرار دادن برای خدا باطل است.`,
+        verse: `قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ`,
+        ref: `درس پنجم، قصهٔ تینا ماری`
+      },
+      {
+        id: `l5-q18`,
+        lesson: 5,
+        num: 18,
+        type: `long`,
+        topic: `مقایسهٔ تینا ماری و اصحاب کهف`,
+        prompt: `بین زندگی خانم تینا ماری (نجمه) و داستان اصحاب کهف چه شباهت‌هایی وجود دارد؟ (سه مورد را بنویسید.)`,
+        shortAnswer: `۱) حقیقت‌جویی و پذیرش توحید؛ ۲) ترک خانواده و رفاه برای حفظ ایمان؛ ۳) استقامت در برابر فشار جامعه و بهره‌مندی از آرامش الهی.`,
+        answer: `۱) هر دو در محیطی با عقاید نادرست و فشار اجتماعی قرار داشتند، اما به دنبال حقیقت رفتند و به خدای یکتا ایمان آوردند؛ ۲) هر دو برای حفظ دین و عقیدهٔ خود از خانواده، جایگاه و تعلقات زندگی گذشتند (اصحاب کهف از دربار و شهر هجرت کردند و تینا ماری با طرد شدن از سوی پدرش مواجه شد و به ایران هجرت کرد)؛ ۳) هر دو بر تصمیم خود استوار ماندند و در نهایت مشمول لطف، هدایت و آرامش خداوند قرار گرفتند.`,
+        verse: ``,
+        ref: `درس پنجم، بخش برداشت`
+      },
+      {
+        id: `l5-q19`,
+        lesson: 5,
+        num: 19,
+        type: `long`,
+        topic: `شرایط قرائت صحیح نماز`,
+        prompt: `منظور از «قرائت صحیح در نماز» چیست و رعایت آن مستلزم دقت در چه دو موردی است؟ با ذکر مثال توضیح دهید.`,
+        shortAnswer: `خواندن صحیح حمد و سوره و تسبیحات اربعه با رعایت حرکات صحیح کلمات و تلفظ درست حروف عربی.`,
+        answer: `قرائت یعنی خواندن حمد و سوره در رکعت اول و دوم و خواندن تسبیحات اربعه در رکعت‌های سوم و چهارم. کسی که توانایی دارد باید اینها را صحیح بیاموزد و دو نکته را رعایت کند: نخست، حرکات کلمات را درست ادا کند (مثلاً «لَم یُولَد» را «لَم یُولِد» نگوید)؛ دوم، حروف عربی را تا حد امکان با تلفظ عربی بخواند؛ زیرا در عربی تغییر مخرج حرف معنا را عوض می‌کند، مانند کلمهٔ «صَمَد» (مقام بلند و بی‌نیاز) که اگر با «س» تلفظ شود «سَمَد» می‌شود و به معنای انسان متکبر یا غافل است.`,
+        verse: ``,
+        ref: `درس پنجم، بخش احکام`
+      },
+      {
+        id: `l5-q20`,
+        lesson: 5,
+        num: 20,
+        type: `long`,
+        topic: `رحمان و رحیم`,
+        prompt: `اگر وحید بخواهد دو نکتهٔ مهم دربارهٔ عبارت «بسم اللّه الرّحمن الرّحیم» و تفاوت «رحمان» و «رحیم» به خواهر کوچکش آموزش دهد، چه نکاتی را باید بگوید؟`,
+        shortAnswer: `رحمان مهربانی همگانی خدا برای همهٔ بندگان است و رحیم مهربانی ویژهٔ خدا برای مؤمنان در دنیا و آخرت است.`,
+        answer: `۱) «رحمان» به معنای مهربانی عمومی خداوند است که به همهٔ انسان‌ها (چه مؤمن و چه کافر) می‌رسد؛ مانند بارانی که روی بام همهٔ خانه‌ها می‌بارد و نعمت‌های زندگی و فرصت رشد برای همه است. ۲) «رحیم» مهربانی ویژهٔ خدا فقط برای مؤمنان است؛ به طوری که اگر مؤمنی نیت کار خیر کند و نتواند انجامش دهد پاداشش نوشته می‌شود، کار نیکش ۱۰ برابر پاداش دارد و اگر اشتباهی کند، خدا سریع عذابش نمی‌کند بلکه مهلت توبه می‌دهد و با توبه گناهش را پاک می‌سازد.`,
+        verse: ``,
+        ref: `درس پنجم، بخش احکام + سؤال ۶ پایان درس`
+      },
+      {
+        id: `l5-q21`,
+        lesson: 5,
+        num: 21,
+        type: `long`,
+        topic: `مسئولیت‌پذیری و دایرهٔ بندگی`,
+        prompt: `جواد و دوستانش هنگام بازی شیشهٔ همسایه را شکستند و از ترس می‌خواستند تقصیر را به گردن یکی از بچه‌های بی‌زبان محله بیندازند. چه تصمیم درستی به آنها پیشنهاد می‌دهید تا از دایرهٔ بندگی خارج نشوند؟`,
+        shortAnswer: `پذیرش مسئولیت، پرهیز از تهمت به بی‌گناه، عذرخواهی از همسایه و جبران خسارت.`,
+        answer: `تهمت زدن به یک کودک بی‌گناه برای فرار از مسئولیت، گناهی بزرگ‌تر از شکستن شیشه است و انسان را از دایرهٔ بندگی خدا خارج می‌کند. تصمیم درست این است که جواد و دوستانش با توکل بر خدا شجاعت به خرج دهند، در خانهٔ همسایه را بزنند، حقیقت را بگویند، عذرخواهی کنند و با همکاری یکدیگر هزینهٔ شیشه را جبران نمایند؛ چون خدا با راستگویان و توکل‌کنندگان است.`,
+        verse: ``,
+        ref: `درس پنجم، سؤالات پایان درس، سؤال ۲`
+      },
+      {
+        id: `l5-q22`,
+        lesson: 5,
+        num: 22,
+        type: `long`,
+        topic: `مفهوم مناجات و تنهایی`,
+        prompt: `مناجات پایانی درس پنجم با عنوان «ای خدای انسان‌های تنها!» چه رابطه‌ای با بخش «تلنگر» دارد و چه پیامی به ما می‌دهد؟`,
+        shortAnswer: `نشان می‌دهد در لحظاتی که دیگران تنهایمان می‌گذارند، خدا نزدیک‌ترین دوست، طبیب، همراه و رهنمای ماست.`,
+        answer: `در بخش تلنگر آموختیم که تنهایی یک انتخاب است و خداوند طبق آیهٔ «هو معكم أین ما كنتم» همیشه با ماست. مناجات پایانی این پیام را در قالب دعا به جان ما می‌نشاند و می‌آموزد که خدا دوستِ بی‌دوستان («یا حبیبَ من لا حبیبَ له»)، طبیبِ بی‌طبیبان، پاسخگویِ بی‌یاوران، همراهِ بی‌همراهان و همدمِ انسان‌های تنهاست؛ بنابراین با پناه بردن به او، هیچ انسانی بی‌کس و تنها نخواهد ماند.`,
+        verse: `يَا حَبِيبَ مَنْ لَا حَبِيبَ لَهُ، يَا طَبِيبَ مَنْ لَا طَبِيبَ لَهُ، يَا رَفِيقَ مَنْ لَا رَفِيقَ لَهُ`,
+        ref: `درس پنجم، بخش تلنگر و مناجات`
+      },
+
+      // ===================== درس ششم: جای خالی (۷ سؤال) =====================
+      {
+        id: `l6-q1`,
+        lesson: 6,
+        num: 1,
+        type: `blank`,
+        topic: `دفاع مقدس و سردشت`,
+        prompt: `در طول هشت سال دفاع مقدس، کشور <span class="blank-line">........</span> به صدام بمب‌های شیمیایی می‌داد که بسیاری از رزمندگان و مردم شهر <span class="blank-line">........</span> در استان آذربایجان غربی با آنها شهید یا جانباز شدند.`,
+        shortAnswer: `آلمان — سردشت`,
+        answer: `در حالی که بسیاری از کشورها از صدام حمایت می‌کردند، هیچ کشوری حاضر نبود حتی سیم خاردار به ایران بفروشد؛ با این حال رزمندگان با اتکا به خدا از خاک کشور دفاع کردند.`,
+        verse: ``,
+        ref: `درس ششم، خاطرهٔ پدربزرگ`
+      },
+      {
+        id: `l6-q2`,
+        lesson: 6,
+        num: 2,
+        type: `blank`,
+        topic: `آیةالکرسی`,
+        prompt: `در آیهٔ ۲۵۵ سورهٔ بقره (آیةالکرسی) می‌خوانیم: «لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ»؛ یعنی خداوند را نه <span class="blank-line">........</span> فرا می‌گیرد و نه <span class="blank-line">........</span>.`,
+        shortAnswer: `چُرت — خواب`,
+        answer: `این آیه نشان می‌دهد اگرچه اصحاب کهف در غار خواب بودند، اما پروردگار همیشه بیدارشان از آنها محافظت می‌کرد.`,
+        verse: `لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ`,
+        ref: `سورهٔ بقره، آیهٔ ۲۵۵ (آیةالکرسی)`
+      },
+      {
+        id: `l6-q3`,
+        lesson: 6,
+        num: 3,
+        type: `blank`,
+        topic: `بیداری اصحاب کهف`,
+        prompt: `خواب اصحاب کهف در غار <span class="blank-line">........</span> سال طول کشید و پس از بیدار شدن آنها، دیگر خبری از دقیانوس نبود و حاکمی <span class="blank-line">........</span> بر سرزمین اقسوس حکومت می‌کرد.`,
+        shortAnswer: `۳۰۹ — خداپرست`,
+        answer: `پس از ۳۰۹ سال، ظاهر تملیخا و دوستانش هیچ تغییری نکرده بود و آنها تصور می‌کردند یک روز یا کمتر خوابیده‌اند.`,
+        verse: ``,
+        ref: `درس ششم، ادامهٔ سرگذشت اصحاب کهف`
+      },
+      {
+        id: `l6-q4`,
+        lesson: 6,
+        num: 4,
+        type: `blank`,
+        topic: `لقمهٔ حرام`,
+        prompt: `پیامبر خدا (ص) فرموده‌اند: عبادتی که همراه با خوردن <span class="blank-line">........</span> است، همچون ساختن خانه‌ای بر روی <span class="blank-line">........</span> است.`,
+        shortAnswer: `حرام — شن روان`,
+        answer: `به همین دلیل تملیخا هنگام فرستادن به شهر برای خرید غذا، نخستین شرطش تهیهٔ «غذای حلال» بود تا بندگی‌شان پایدار بماند.`,
+        verse: ``,
+        ref: `درس ششم، حدیث پیامبر (ص) به نقل از عدّة الدّاعی`
+      },
+      {
+        id: `l6-q5`,
+        lesson: 6,
+        num: 5,
+        type: `blank`,
+        topic: `مفهوم خشوع`,
+        prompt: `<span class="blank-line">........</span> یعنی قلب انسان در برابر خدا و فرمان او <span class="blank-line">........</span> باشد و اصحاب کهف نیز چنین بودند.`,
+        shortAnswer: `خشوع — تسلیم`,
+        answer: `بر اساس آیات ۴۵ و ۴۶ سورهٔ بقره، نماز کاری بزرگ و سخت است مگر برای خاشعان که به دیدار پروردگار و بازگشت به سوی او ایمان دارند.`,
+        verse: ``,
+        ref: `درس ششم، گفت‌وگوی بشیر دربارهٔ خشوع`
+      },
+      {
+        id: `l6-q6`,
+        lesson: 6,
+        num: 6,
+        type: `blank`,
+        topic: `طوفان طبس`,
+        prompt: `عملیات نظامی آمریکا در کویر ایران برای بمباران خانهٔ امام خمینی و آزادی ۵۲ گروگان، <span class="blank-line">«........»</span> نام داشت که به وسیلهٔ <span class="blank-line">........</span> در صحرای طبس شکست خورد.`,
+        shortAnswer: `پنجهٔ عقاب — طوفان شن`,
+        answer: `برخلاف پیش‌بینی هواشناسی آمریکا مبنی بر آرام بودن آسمان کویر، طوفان شن رخ داد و با برخورد یک بالگرد به هواپیما و انفجار آن، عملیات شکست خورد.`,
+        verse: ``,
+        ref: `درس ششم، قصهٔ «طوفانی که مأمور خدا بود»`
+      },
+      {
+        id: `l6-q7`,
+        lesson: 6,
+        num: 7,
+        type: `blank`,
+        topic: `احکام جهر و اخفات`,
+        prompt: `بلند خواندن حمد و سورهٔ نمازهای صبح، مغرب و عشا تنها بر <span class="blank-line">........</span> واجب است و آهسته خواندن در نماز مثل <span class="blank-line">........</span> کردن است.`,
+        shortAnswer: `مردان — زمزمه`,
+        answer: `همچنین بلند خواندن حمد و سوره به حرف زدن عادی ما با یکدیگر شباهت دارد (نه داد و فریاد زدن).`,
+        verse: ``,
+        ref: `درس ششم، بخش سؤال و جواب احکام`
+      },
+
+      // ===================== درس ششم: کوتاه پاسخ (۷ سؤال) =====================
+      {
+        id: `l6-q8`,
+        lesson: 6,
+        num: 8,
+        type: `short`,
+        topic: `حفاظت الهی در غار`,
+        prompt: `خداوند در طول خواب طولانی اصحاب کهف، چگونه از سلامت بدن آنها و نیز از گزند لشکر دقیانوس محافظت کرد؟`,
+        shortAnswer: `بدنشان را به راست و چپ می‌گرداند تا سالم بماند و وحشت شدیدی از آنها در دل لشکریان انداخت.`,
+        answer: `طبق آیهٔ ۱۸ سورهٔ کهف، خدا آنها را در خواب به سمت راست و چپ می‌گرداند تا بدنشان آسیب نبیند؛ و چنان ترس و وحشتی از آنها در دل دیگران انداخت که هر کس از لشکر دقیانوس به دهانهٔ غار نگاه می‌کرد، از شدت ترس فرار می‌کرد.`,
+        verse: `وَتَحْسَبُهُمْ أَيْقَاظًا وَهُمْ رُقُودٌ وَنُقَلِّبُهُمْ ذَاتَ الْيَمِينِ وَذَاتَ الشِّمَالِ`,
+        ref: `سورهٔ کهف، آیهٔ ۱۸`
+      },
+      {
+        id: `l6-q9`,
+        lesson: 6,
+        num: 9,
+        type: `short`,
+        topic: `بیداری اصحاب کهف`,
+        prompt: `وقتی اصحاب کهف پس از ۳۰۹ سال بیدار شدند، نخستین نگرانی معنوی یکی از آنها چه بود؟`,
+        shortAnswer: `حسرت خورد که «حیف؛ دیشب از عبادت خدا غافل شدیم!»`,
+        answer: `آنها پس از حدس زدن مدت خوابشان (یک روز یا کمتر)، بلافاصله یکی از آنها از غفلت شبانه از عبادت پروردگار اظهار تأسف کرد که نشان‌دهندهٔ دغدغهٔ عمیق بندگی آنها بود.`,
+        verse: ``,
+        ref: `درس ششم، سورهٔ کهف، آیهٔ ۱۹`
+      },
+      {
+        id: `l6-q10`,
+        lesson: 6,
+        num: 10,
+        type: `short`,
+        topic: `نگرانی تملیخا در شهر`,
+        prompt: `تملیخا هنگام رفتن به شهر برای تهیهٔ غذا بر چه دو نکتهٔ مهم تأکید کرد؟`,
+        shortAnswer: `۱) تهیهٔ غذای حلال؛ ۲) مراقبت برای شناسایی نشدن و حفظ دین تا رستگاری ابدی را از دست ندهند.`,
+        answer: `او گفت باید غذایی حلال تهیه شود و مراقب باشند کسی او را نشناسد؛ زیرا در صورت دستگیری، آنها را به اقسوس برگردانده، شکنجه می‌کنند یا مجبورشان می‌کنند دینشان را رها کنند که در آن صورت عاقبت‌به‌خیر نخواهند شد.`,
+        verse: ``,
+        ref: `درس ششم، سورهٔ کهف، آیهٔ ۲۰`
+      },
+      {
+        id: `l6-q11`,
+        lesson: 6,
+        num: 11,
+        type: `short`,
+        topic: `هدف آفرینش`,
+        prompt: `آیهٔ «أَفَحَسِبْتُمْ أَنَّمَا خَلَقْنَاكُمْ عَبَثًا وَأَنَّكُمْ إِلَيْنَا لَا تُرْجَعُونَ» به کدام موضوع اصلی اشاره دارد؟`,
+        shortAnswer: `زندگی ابدی (معاد و هدفمند بودن آفرینش).`,
+        answer: `این آیه (سورهٔ مؤمنون، آیهٔ ۱۱۵) می‌فرماید آیا گمان کرده‌اید شما را بیهوده آفریده‌ایم و به سوی ما بازنمی‌گردید؟ بنابراین مستقیم بر حقیقت «زندگی ابدی و بازگشت به پیشگاه خدا» تأکید دارد.`,
+        verse: `أَفَحَسِبْتُمْ أَنَّمَا خَلَقْنَاكُمْ عَبَثًا وَأَنَّكُمْ إِلَيْنَا لَا تُرْجَعُونَ`,
+        ref: `سورهٔ مؤمنون، آیهٔ ۱۱۵ + سؤال ۱ پایان درس`
+      },
+      {
+        id: `l6-q12`,
+        lesson: 6,
+        num: 12,
+        type: `short`,
+        topic: `پیش‌زمینهٔ طبس`,
+        prompt: `دو واقعهٔ مهم ۱۷ شهریور و ۲۵ شهریور ۱۳۵۷ که در ابتدای داستان «طوفانی که مأمور خدا بود» ذکر شده، چه بودند؟`,
+        shortAnswer: `۱۷ شهریور: کشتار مردم در تهران؛ ۲۵ شهریور: زلزلهٔ ویرانگر طبس.`,
+        answer: `در ۱۷ شهریور ۱۳۵۷ رژیم شاه مردم بی‌گناه را در خیابان‌های تهران به خاک و خون کشید و هشت روز بعد، در ۲۵ شهریور ۱۳۵۷ زلزلهٔ بزرگی شهر طبس را ویران کرد و جان بسیاری از ساکنانش را گرفت.`,
+        verse: ``,
+        ref: `درس ششم، قصهٔ طبس`
+      },
+      {
+        id: `l6-q13`,
+        lesson: 6,
+        num: 13,
+        type: `short`,
+        topic: `وابستگی رژیم پهلوی`,
+        prompt: `خاطرهٔ تاج‌الملوک (مادر محمدرضا پهلوی) دربارهٔ جنگ آمریکا و ویتنام چه واقعیتی را دربارهٔ شاه ایران نشان می‌دهد؟`,
+        shortAnswer: `وابستگی کامل شاه به آمریکا تا جایی که حتی بدون اطلاع او هواپیماهای ایران را به ویتنام برده بودند.`,
+        answer: `محمدرضا پهلوی که رسماً شاه و فرماندهٔ کل قوا بود، با ناراحتی به مادرش گفته بود بدون اطلاع من هواپیماهایمان را به ویتنام برده‌اند؛ این نشان می‌دهد آمریکا اختیاردار اصلی رژیم پهلوی بود.`,
+        verse: ``,
+        ref: `درس ششم، قصهٔ طبس`
+      },
+      {
+        id: `l6-q14`,
+        lesson: 6,
+        num: 14,
+        type: `short`,
+        topic: `تشخیص صحت نماز`,
+        prompt: `حکم نماز این سه نفر را مشخص کنید: ۱) امیر از روی خجالت نماز مغرب را آهسته می‌خواند؛ ۲) پارسا از روی فراموشی نماز صبح را آهسته می‌خواند؛ ۳) نرگس نماز مغرب و عشا را آهسته می‌خواند.`,
+        shortAnswer: `۱) امیر: باطل؛ ۲) پارسا: صحیح؛ ۳) نرگس: صحیح.`,
+        answer: `۱) نماز امیر باطل است، چون مرد است و عمداً (از روی خجالت) بلند نخوانده؛ ۲) نماز پارسا صحیح است، چون به دلیل فراموشی بوده است؛ ۳) نماز نرگس صحیح است، چون بلند خواندن بر خانم‌ها واجب نیست.`,
+        verse: ``,
+        ref: `درس ششم، ایستگاه تفکر پایان بخش احکام`
+      },
+
+      // ===================== درس ششم: بلند پاسخ / تشریحی (۸ سؤال) =====================
+      {
+        id: `l6-q15`,
+        lesson: 6,
+        num: 15,
+        type: `long`,
+        topic: `امداد الهی در دفاع مقدس`,
+        prompt: `در خاطرات پدربزرگ راوی از هشت سال دفاع مقدس، چه نشانه‌هایی از یاری و کمک خداوند به رزمندگان بیان شده است؟`,
+        shortAnswer: `استقامت ۸ ساله در اوج تحریم و حمایت دشمن از صدام، حفظ تمام خاک وطن، و حوادث غیرمنتظرهٔ طبیعی به نفع رزمندگان.`,
+        answer: `پدربزرگ که جانباز شیمیایی است، سه نشانهٔ آشکار را بیان کرد: ۱) با وجود ارتش قدرتمند صدام و حمایت کشورهایی مثل آلمان با بمب شیمیایی و تحریم کامل ایران (حتی نفروختن سیم خاردار)، رزمندگان ۸ سال دفاع کردند و یک وجب از خاک ایران را ندادند؛ ۲) اگر معیار فقط قدرت نظامی بود ایران باید همان سال اول شکست می‌خورد، ولی با اتکا به خدا مشکلات عملیات‌ها به شکل عجیبی حل می‌شد؛ ۳) به اعتراف اسیر عراقی، هنگام حملهٔ رزمندگان ایرانی گاهی بادهای تند یا باران‌های شدید برخلاف پیش‌بینی می‌بارید و نقشه‌های دشمن را به هم می‌ریخت.`,
+        verse: ``,
+        ref: `درس ششم، بخش آغازین درس`
+      },
+      {
+        id: `l6-q16`,
+        lesson: 6,
+        num: 16,
+        type: `long`,
+        topic: `مقایسهٔ ایمان به ابدیت`,
+        prompt: `رفتار کسانی که به زندگی ابدی (آخرت) ایمان دارند با کسانی که به این حقیقت ایمان ندارند چه تفاوتی دارد؟ با ذکر یک مثال توضیح دهید.`,
+        shortAnswer: `مؤمنان به آخرت به رضایت خدا و حلال و حرام پایبندند، اما بی‌توجهان به ابدیت تنها به سود آنی و دنیوی می‌اندیشند.`,
+        answer: `کسانی که به ابدیت ایمان دارند: ۱) به فکر سرانجام زندگی خود در آخرت هستند؛ ۲) در کسب روزی و تصمیم‌ها به حلال و حرام و رضایت خدا اهمیت می‌دهند؛ ۳) با خشوع در برابر فرمان خدا تسلیم‌اند و در سختی‌ها صبر می‌کنند. در مقابل، کسانی که ایمان به ابدیت ندارند زندگی را در دنیا خلاصه می‌کنند و حاضرند برای سود مادی دروغ بگویند یا حرام‌خواری کنند. مثال: فردی در موقعیت کسب سود فراوان از طریق دروغگویی، به خاطر ایمان به ابدیت و رستگاری، راستگویی را انتخاب می‌کند.`,
+        verse: ``,
+        ref: `درس ششم، ایستگاه تفکر + سؤالات ۳ و ۴ پایان درس`
+      },
+      {
+        id: `l6-q17`,
+        lesson: 6,
+        num: 17,
+        type: `long`,
+        topic: `تفسیر تشبیه پیامبر (ص)`,
+        prompt: `چرا پیامبر اکرم (ص) عبادت همراه با خوردن مال حرام را به «ساختن خانه‌ای بر روی شن روان» تشبیه فرموده‌اند؟`,
+        shortAnswer: `زیرا شن روان ثبات ندارد و خانه را فرو می‌ریزد؛ لقمهٔ حرام هم پایهٔ معنوی عبادت را از بین می‌برد.`,
+        answer: `هر بنای استواری نیازمند پی و زیربنای محکم است. اگر کسی خانه‌ای را با زحمت زیاد بسازد اما زیر آن شن روان باشد، با کوچک‌ترین حرکتی کل بنا فرو می‌ریزد و زحمتش هدر می‌رود. در بندگی خدا نیز لقمهٔ حلال زیربنای سلامت روح و قلب است؛ اگر انسانی عبادت کند اما مال و غذای حرام بخورد، دلش نورانیت و ثبات پیدا نمی‌کند و عبادت‌هایش بی‌اثر و بی‌نتیجه می‌ماند.`,
+        verse: ``,
+        ref: `درس ششم، ایستگاه تفکر و سؤال ۲ پایان درس`
+      },
+      {
+        id: `l6-q18`,
+        lesson: 6,
+        num: 18,
+        type: `long`,
+        topic: `خشوع، صبر و نماز`,
+        prompt: `بر اساس آیات ۴۵ و ۴۶ سورهٔ بقره، دو ابزار یاری‌گر انسان در زندگی چیست و چرا نماز فقط برای خاشعان آسان است؟`,
+        shortAnswer: `صبر و نماز؛ زیرا خاشعان با قلبی تسلیم، به دیدار خدا و بازگشت به سوی او باور دارند.`,
+        answer: `قرآن کریم می‌فرماید در زندگی از «صبر» و «نماز» کمک بگیرید و تأکید می‌کند که نماز کاری بسیار بزرگ و سنگین است، مگر برای انسان‌های «خاشع»؛ یعنی کسانی که قلبشان در برابر فرمان خدا تسلیم است و می‌دانند پس از مرگ حتماً با پاداش پروردگار صاحباختیارشان روبه‌رو شده و به سوی او بازمی‌گردند. همین باور عمیق به ملاقات خداست که نماز را برای خاشعان شیرین و سبک می‌سازد.`,
+        verse: `وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى الْخَاشِعِينَ ۝ الَّذِينَ يَظُنُّونَ أَنَّهُمْ مُلَاقُو رَبِّهِمْ وَأَنَّهُمْ إِلَيْهِ رَاجِعُونَ`,
+        ref: `سورهٔ بقره، آیات ۴۵ و ۴۶`
+      },
+      {
+        id: `l6-q19`,
+        lesson: 6,
+        num: 19,
+        type: `long`,
+        topic: `نقشهٔ عملیات پنجهٔ عقاب`,
+        prompt: `پس از تسخیر سفارت آمریکا در ۱۳ آبان ۱۳۵۸، نقشهٔ عملیات «پنجهٔ عقاب» آمریکا شامل چه مراحلی بود و چرا در صحرای طبس شکست خورد؟`,
+        shortAnswer: `ورود با ۸ بالگرد و ۶ هواپیما برای بمباران جماران و آزادی ۵۲ گروگان؛ شکست به دلیل نقص فنی بالگردها و طوفان شن شدید.`,
+        answer: `دولتمردان آمریکا تصمیم گرفتند در شب اول ۸ بالگرد و ۶ هواپیمای غول‌پیکر (۳ سوخت‌رسان و ۳ نفربر حامل تکاور) را در فرودگاه متروکه‌ای در کویر طبس فرود بیاورند و پس از سوخت‌گیری به نزدیکی تهران بروند تا در شب دوم جماران و محل مسئولان را بمباران کنند و ۵۲ گروگان را آزاد سازند. اما پیش از رسیدن به کویر ۲ بالگرد دچار نقص فنی شدند، در کویر برخلاف پیش‌بینی هواشناسی باد و طوفان شن برخاست و بالگرد سوم از کار افتاد. با صدور دستور لغو عملیات و هنگام برخاستن، طوفان شدید شد، دید خلبان‌ها از بین رفت، یک بالگرد به هواپیما خورد و هر دو منفجر شدند که ۸ تکاور آمریکایی کشته شدند و بقیه فرار کردند.`,
+        verse: ``,
+        ref: `درس ششم، قصهٔ «طوفانی که مأمور خدا بود»`
+      },
+      {
+        id: `l6-q20`,
+        lesson: 6,
+        num: 20,
+        type: `long`,
+        topic: `فلسفهٔ عربی خواندن نماز`,
+        prompt: `اگر بخواهید مانند عرفان، دلیل عربی خواندن نماز را برای خواهر کوچکتان با مثال «نسخهٔ پزشک» توضیح دهید، چه می‌گویید؟`,
+        shortAnswer: `عبادت مانند نسخهٔ پزشک است که فقط در صورت اجرای دقیق طبق دستور سازنده‌اش (خداوند) اثر واقعی خود را می‌گذارد.`,
+        answer: `همان‌طور که وقتی بیمار می‌شویم و پزشک نسخه‌ای می‌نویسد، دارو زمانی ما را خوب می‌کند که دقیقاً همان عدد، همان ساعت و با همان روشِ گفته شده مصرف شود؛ عبادت و نماز هم نسخهٔ معنوی خداوند برای رشد روح ماست. خدا که از زبان و دل همهٔ انسان‌ها آگاه است، به وسیلهٔ پیامبرش (ص) روش، زمان و زبان دقیق نماز را به عربی مشخص کرده است تا در سراسر جهان وحدت ایجاد شود و اثر کامل معنوی خود را بر جان انسان بگذارد.`,
+        verse: ``,
+        ref: `درس ششم، بخش احکام + سؤال ۵ پایان درس`
+      },
+      {
+        id: `l6-q21`,
+        lesson: 6,
+        num: 21,
+        type: `long`,
+        topic: `مناظرهٔ حاج آقا رحیم ارباب`,
+        prompt: `حاج آقا رحیم ارباب با بررسی سه کلمه از «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ»، چگونه نوجوانان را قانع کرد که ترجمهٔ فارسی جایگزین درستی برای نماز عربی نیست؟`,
+        shortAnswer: `نشان داد «اللّه» اسم خاص و غیرقابل ترجمه است، «بخشنده» معنای همگانی «رحمان» را ندارد و «مهربان» معنای خاص «رحیم» را نمی‌رساند.`,
+        answer: `ایشان ابتدا با پرسش‌های فیزیک، شیمی و زیست غرور علمی نوجوانان را فرو نشاند و سپس ترجمهٔ «بسم اللّه الرّحمن الرّحیم» را سنجید: ۱) کلمهٔ «اللّه» اسم خاص پروردگار است و اسم خاص را نمی‌توان ترجمه کرد (همان گونه که نام «حسن» را به جای خودش «زیبا» صدا نمی‌زنند)؛ ۲) ترجمهٔ «بخشنده» برای «رحمان» کامل نیست، چون همگانی بودن رحمت خدا برای مؤمن و کافر را نمی‌رساند؛ ۳) ترجمهٔ «مهربان» برای «رحیم» کامل نیست، چون رحیم به معنای مهربانی خاص خدا نسبت به بندگان مؤمن اوست. بدین ترتیب نوجوانان متوجه نقص ترجمه شدند و عربی خواندن نماز را پذیرفتند.`,
+        verse: ``,
+        ref: `درس ششم، خاطرهٔ دکتر محمدجواد شریعت از حاج آقا رحیم ارباب`
+      },
+      {
+        id: `l6-q22`,
+        lesson: 6,
+        num: 22,
+        type: `long`,
+        topic: `تدبر در نگهبان همیشه بیدار`,
+        prompt: `تدبر در جملهٔ «لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ» چه احساس و تأثیری در مواجهه با حوادث و نگرانی‌های زندگی ایجاد می‌کند؟`,
+        shortAnswer: `اضطراب را به آرامش و توکل تبدیل می‌کند، چون می‌فهمیم خدا هرگز غافل نمی‌شود و همیشه مراقب ماست.`,
+        answer: `انسان در برابر سختی‌ها و حوادث ناگهانی گاهی دچار ترس و بی‌قراری می‌شود، زیرا ناخودآگاه خدا را با توانایی محدود انسان می‌سنجد و گمان می‌کند ممکن است حواس او پرت شود. اما با تدبر در آیةالکرسی («خدا را نه چُرت فرا می‌گیرد و نه خواب») درمی‌یابیم که نگهبان هستی هیچ‌گاه خسته و غافل نمی‌شود؛ همان‌طور که از اصحاب کهف در خواب و از رزمندگان و ایران در طوفان طبس محافظت کرد، در همهٔ لحظات بیدار و حامی بندگانش است و این یقین آرامشی عمیق به دل می‌بخشد.`,
+        verse: `لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ`,
+        ref: `درس ششم، تلنگر و ایستگاه تفکر`
+      }
+    ];
+
+    const appState = {
+      lessonFilter: 'all',
+      typeFilter: 'all',
+      statusFilter: 'all',
+      searchQuery: '',
+      expandedIds: [],
+      masteredIds: []
+    };
+
+    const TYPE_LABELS = {
+      blank: `جای خالی`,
+      short: `کوتاه پاسخ`,
+      long: `بلند پاسخ / تشریحی`
+    };
+
+    const LESSON_INFO = {
+      5: {
+        title: `درس پنجم: در مسیر هدایت و اعتماد به خدا`,
+        subtitle: `داستان اصحاب کهف (بخش ۱)، توکل و تدبیر زندگی، قصهٔ تینا ماری (نجمه) و احکام قرائت صحیح نماز`
+      },
+      6: {
+        title: `درس ششم: نگهبان همیشه بیدار`,
+        subtitle: `دفاع مقدس، اصحاب کهف (بخش ۲) و خشوع، طوفان طبس و فلسفهٔ عربی خواندن نماز`
+      }
+    };
+
+    function toPersianDigits(num) {
+      const digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(num).replace(/\d/g, function(d) {
+        return digits[Number(d)];
+      });
+    }
+
+    function normalizeForSearch(text) {
+      return String(text || '')
+        .replace(/ي/g, 'ی')
+        .replace(/ك/g, 'ک')
+        .replace(/[\u064B-\u065F\u0670]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function showNotice(msg) {
+      const el = document.getElementById('status-notice');
+      if (!el) return;
+      el.textContent = msg;
+      window.setTimeout(function() {
+        if (el.textContent === msg) {
+          el.textContent = '';
+        }
+      }, 2800);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            lessonFilter: appState.lessonFilter,
+            typeFilter: appState.typeFilter,
+            statusFilter: appState.statusFilter,
+            masteredIds: appState.masteredIds
+          });
+        } catch (err) {
+          // Safe fallback if host rejects transient write
+        }
+      }
+    }
+
+    function getFilteredQuestions() {
+      const query = normalizeForSearch(appState.searchQuery);
+      return QUESTIONS.filter(function(q) {
+        if (appState.lessonFilter !== 'all' && String(q.lesson) !== appState.lessonFilter) {
+          return false;
+        }
+        if (appState.typeFilter !== 'all' && q.type !== appState.typeFilter) {
+          return false;
+        }
+        const isMastered = appState.masteredIds.indexOf(q.id) !== -1;
+        if (appState.statusFilter === 'mastered' && !isMastered) {
+          return false;
+        }
+        if (appState.statusFilter === 'unmastered' && isMastered) {
+          return false;
+        }
+        if (query) {
+          const haystack = normalizeForSearch(
+            q.prompt.replace(/<[^>]+>/g, ' ') + ' ' + q.shortAnswer + ' ' + q.answer + ' ' + q.topic + ' ' + q.ref
+          );
+          if (haystack.indexOf(query) === -1) {
+            return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    function updateKPIs() {
+      const total = QUESTIONS.length;
+      const masteredCount = appState.masteredIds.length;
+      const pct = total > 0 ? Math.round((masteredCount / total) * 100) : 0;
+
+      const kpiMastered = document.getElementById('kpi-mastered');
+      const kpiPct = document.getElementById('kpi-mastered-pct');
+      const bar = document.getElementById('mastery-progress-bar');
+
+      if (kpiMastered) {
+        kpiMastered.textContent = `${toPersianDigits(masteredCount)} از ${toPersianDigits(total)}`;
+      }
+      if (kpiPct) {
+        kpiPct.textContent = `${toPersianDigits(pct)}٪ تسلط`;
+      }
+      if (bar) {
+        bar.style.width = `${pct}%`;
+      }
+    }
+
+    function updateFilterButtonsUI() {
+      const lessonKeys = ['all', '5', '6'];
+      lessonKeys.forEach(function(key) {
+        const btn = document.getElementById(`lesson-btn-${key}`);
+        if (btn) btn.setAttribute('aria-pressed', appState.lessonFilter === key ? 'true' : 'false');
+      });
+
+      const typeKeys = ['all', 'blank', 'short', 'long'];
+      typeKeys.forEach(function(key) {
+        const btn = document.getElementById(`type-btn-${key}`);
+        if (btn) btn.setAttribute('aria-pressed', appState.typeFilter === key ? 'true' : 'false');
+      });
+
+      const statusKeys = ['all', 'unmastered', 'mastered'];
+      statusKeys.forEach(function(key) {
+        const btn = document.getElementById(`status-btn-${key}`);
+        if (btn) btn.setAttribute('aria-pressed', appState.statusFilter === key ? 'true' : 'false');
+      });
+    }
+
+    function updateToggleAllButton(filtered) {
+      const labelEl = document.getElementById('toggle-all-label');
+      if (!labelEl) return;
+      if (filtered.length === 0) {
+        labelEl.textContent = `نمایش همهٔ پاسخ‌ها`;
+        return;
+      }
+      const allOpen = filtered.every(function(q) {
+        return appState.expandedIds.indexOf(q.id) !== -1;
+      });
+      labelEl.textContent = allOpen ? `مخفی کردن همهٔ پاسخ‌ها` : `نمایش همهٔ پاسخ‌ها`;
+    }
+
+    function renderQuestionCard(q) {
+      const isExpanded = appState.expandedIds.indexOf(q.id) !== -1;
+      const isMastered = appState.masteredIds.indexOf(q.id) !== -1;
+      const lessonClass = q.lesson === 6 ? 'is-lesson-6' : '';
+      const masteredClass = isMastered ? 'is-mastered' : '';
+      const verseHtml = q.verse ? `<blockquote class="answer-verse">${q.verse}</blockquote>` : '';
+
+      return `
+        <article class="q-card ${lessonClass} ${masteredClass}" id="card-${q.id}">
+          <div class="q-card-top">
+            <div class="q-meta-tags">
+              <span class="q-num">${toPersianDigits(q.num)}</span>
+              <span class="tag-type">${TYPE_LABELS[q.type]}</span>
+              <span class="tag-topic">${q.topic}</span>
+            </div>
+            <button
+              type="button"
+              class="mastery-btn"
+              aria-pressed="${isMastered ? 'true' : 'false'}"
+              onclick="toggleMastery('${q.id}')"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span>${isMastered ? 'مسلط شدم' : 'ثبت تسلط'}</span>
+            </button>
+          </div>
+
+          <p class="q-prompt">${q.prompt}</p>
+
+          <div class="q-actions">
+            <button
+              type="button"
+              class="accordion-trigger"
+              aria-expanded="${isExpanded ? 'true' : 'false'}"
+              aria-controls="ans-${q.id}"
+              onclick="toggleAnswer('${q.id}')"
+            >
+              <span>${isExpanded ? 'مخفی کردن پاسخ تشریحی' : 'نمایش پاسخ تشریحی'}</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="q-answer" id="ans-${q.id}" ${isExpanded ? '' : 'hidden'}>
+            <span class="answer-key-pill">پاسخ کلیدی: ${q.shortAnswer}</span>
+            <p class="answer-detail">${q.answer}</p>
+            ${verseHtml}
+            <span class="answer-ref">مستند: ${q.ref}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      const emptyState = document.getElementById('empty-state');
+      const summaryEl = document.getElementById('results-summary');
+      if (!container) return;
+
+      const filtered = getFilteredQuestions();
+      updateKPIs();
+      updateFilterButtonsUI();
+      updateToggleAllButton(filtered);
+
+      if (summaryEl) {
+        summaryEl.textContent = `در حال نمایش ${toPersianDigits(filtered.length)} سؤال از ${toPersianDigits(QUESTIONS.length)} سؤال`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        if (emptyState) emptyState.hidden = false;
+        return;
+      }
+
+      if (emptyState) emptyState.hidden = true;
+
+      const lessonsToRender = [5, 6];
+      const typesOrder = [
+        { key: 'blank', title: 'بخش اول: سؤالات جای خالی', dotClass: '' },
+        { key: 'short', title: 'بخش دوم: سؤالات کوتاه پاسخ', dotClass: 'is-short' },
+        { key: 'long', title: 'بخش سوم: سؤالات بلند پاسخ / تشریحی', dotClass: 'is-long' }
+      ];
+
+      let html = '';
+      lessonsToRender.forEach(function(lessonNum) {
+        const lessonItems = filtered.filter(function(q) { return q.lesson === lessonNum; });
+        if (lessonItems.length === 0) return;
+
+        const info = LESSON_INFO[lessonNum];
+        const headerClass = lessonNum === 6 ? 'is-lesson-6' : '';
+
+        let groupsHtml = '';
+        typesOrder.forEach(function(t) {
+          const typeItems = lessonItems.filter(function(q) { return q.type === t.key; });
+          if (typeItems.length === 0) return;
+
+          const cardsHtml = typeItems.map(renderQuestionCard).join('');
+          groupsHtml += `
+            <div class="category-group">
+              <h3 class="category-heading">
+                <span class="category-dot ${t.dotClass}" aria-hidden="true"></span>
+                <span>${t.title} (${toPersianDigits(typeItems.length)} سؤال)</span>
+              </h3>
+              <div class="questions-list">${cardsHtml}</div>
+            </div>
+          `;
+        });
+
+        html += `
+          <section class="lesson-block" aria-labelledby="lesson-heading-${lessonNum}">
+            <div class="lesson-header ${headerClass}">
+              <div>
+                <h2 class="lesson-title" id="lesson-heading-${lessonNum}">${info.title}</h2>
+                <p class="lesson-subtitle">${info.subtitle}</p>
+              </div>
+              <span class="badge-emerald">${toPersianDigits(lessonItems.length)} سؤال فعال</span>
+            </div>
+            ${groupsHtml}
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function setLessonFilter(lesson) {
+      appState.lessonFilter = lesson;
+      renderQuestions();
+      persistState();
+    }
+
+    function setTypeFilter(type) {
+      appState.typeFilter = type;
+      renderQuestions();
+      persistState();
+    }
+
+    function setStatusFilter(status) {
+      appState.statusFilter = status;
+      renderQuestions();
+      persistState();
+    }
+
+    function handleSearch(val) {
+      appState.searchQuery = val || '';
+      renderQuestions();
+    }
+
+    function toggleAnswer(qId) {
+      const idx = appState.expandedIds.indexOf(qId);
+      if (idx === -1) {
+        appState.expandedIds.push(qId);
+      } else {
+        appState.expandedIds.splice(idx, 1);
+      }
+      renderQuestions();
+    }
+
+    function toggleMastery(qId) {
+      const idx = appState.masteredIds.indexOf(qId);
+      if (idx === -1) {
+        appState.masteredIds.push(qId);
+        showNotice(`تسلط بر سؤال ثبت شد.`);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+        showNotice(`سؤال به فهرست نیازمند مرور برگشت.`);
+      }
+      renderQuestions();
+      persistState();
+    }
+
+    function toggleAllAnswers() {
+      const filtered = getFilteredQuestions();
+      if (filtered.length === 0) return;
+
+      const allOpen = filtered.every(function(q) {
+        return appState.expandedIds.indexOf(q.id) !== -1;
+      });
+
+      if (allOpen) {
+        filtered.forEach(function(q) {
+          const idx = appState.expandedIds.indexOf(q.id);
+          if (idx !== -1) appState.expandedIds.splice(idx, 1);
+        });
+      } else {
+        filtered.forEach(function(q) {
+          if (appState.expandedIds.indexOf(q.id) === -1) {
+            appState.expandedIds.push(q.id);
+          }
+        });
+      }
+      renderQuestions();
+    }
+
+    function resetMastery(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `برای تأیید دوباره کلیک کنید`;
+        window.setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `بازنشانی پیشرفت`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `بازنشانی پیشرفت`;
+      appState.masteredIds = [];
+      appState.expandedIds = [];
+      renderQuestions();
+      persistState();
+      showNotice(`پیشرفت خودآزمایی بازنشانی شد.`);
+    }
+
+    function clearAllFilters() {
+      appState.lessonFilter = 'all';
+      appState.typeFilter = 'all';
+      appState.statusFilter = 'all';
+      appState.searchQuery = '';
+      const searchEl = document.getElementById('search-input');
+      if (searchEl) searchEl.value = '';
+      renderQuestions();
+      persistState();
+    }
+
+    function togglePrintAnswers(checked) {
+      if (checked) {
+        document.body.classList.add('print-with-answers');
+        document.body.classList.remove('print-without-answers');
+      } else {
+        document.body.classList.remove('print-with-answers');
+        document.body.classList.add('print-without-answers');
+      }
+    }
+
+    function printQuestionBank() {
+      window.print();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.lessonFilter) appState.lessonFilter = saved.lessonFilter;
+            if (saved.typeFilter) appState.typeFilter = saved.typeFilter;
+            if (saved.statusFilter) appState.statusFilter = saved.statusFilter;
+            if (Array.isArray(saved.masteredIds)) {
+              appState.masteredIds = saved.masteredIds.filter(function(id) {
+                return QUESTIONS.some(function(q) { return q.id === id; });
+              });
+            }
+          }
+        } catch (err) {
+          // Proceed with clean default state
+        }
+      }
+
+      renderQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
